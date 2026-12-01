@@ -19,3 +19,9 @@ Thumbs.db
 # Browser test artifacts
 playwright-report/
 test-results/
+
+# Admin panel backend
+server/data/
+.env
+.env.local
+public/uploads/
