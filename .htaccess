@@ -5,7 +5,9 @@
 
 # Apache + PHP-FPM/FastCGI отбрасывает заголовок Authorization по умолчанию.
 # Передаём его PHP через REDIRECT_HTTP_AUTHORIZATION (бэкенд читает его в require_auth).
-SetEnvIf Authorization . REDIRECT_HTTP_AUTHORIZATION=$http_authorization
+# Используем захват регулярки ($1) — server-variable $http_authorization в значении
+# SetEnvIf на некоторых Apache не раскрывается и доходит буквально.
+SetEnvIf Authorization "(.*)" REDIRECT_HTTP_AUTHORIZATION=$1
 
 <IfModule mod_rewrite.c>
     RewriteEngine On

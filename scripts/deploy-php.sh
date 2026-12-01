@@ -158,8 +158,10 @@ cat > "$DOCROOT/.htaccess" <<'EOF'
 # Фронт-контроллер PHP-бэкенда (авто-сгенерирован scripts/deploy-php.sh).
 
 # Apache + PHP-FPM/FastCGI отбрасывает заголовок Authorization по умолчанию.
-# Передаём его PHP через REDIRECT_HTTP_AUTHORIZATION (бэкенд его читает в require_auth).
-SetEnvIf Authorization . REDIRECT_HTTP_AUTHORIZATION=$http_authorization
+# Передаём его PHP через REDIRECT_HTTP_AUTHORIZATION (бэкенд читает его в require_auth).
+# Используем захват регулярки ($1) — server-variable $http_authorization в значении
+# SetEnvIf на некоторых Apache не раскрывается и доходит буквально.
+SetEnvIf Authorization "(.*)" REDIRECT_HTTP_AUTHORIZATION=$1
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
