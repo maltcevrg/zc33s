@@ -1,7 +1,7 @@
 # Фронт-контроллер PHP-бэкенда.
 # Розмещать в корне сайта (документ-рут), точка входа — server/php/index.php.
 # Реальные статические файлы (js/css/img/pdf/сборка фронтенда) отдаются напрямую,
-# всё остальное (API, /uploads fallback, /zc33s SPA, /) — в index.php.
+# всё остальное (API, /uploads fallback, SPA-маршруты, корень) — в index.php.
 
 <IfModule mod_rewrite.c>
     RewriteEngine On

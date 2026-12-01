@@ -217,9 +217,9 @@ function cardsPlugin({ directory, moduleId, name }) {
   };
 }
 
-// Маршруты приложения (см. src/App.jsx). GitHub Pages не умеет SPA-фолбэк,
-// поэтому для каждого раздела нужна собственная оболочка index.html —
-// иначе прямая ссылка и обновление страницы на /zc33s/tuning отдают 404.
+// Маршруты приложения (см. src/App.jsx). Если раздача не делает SPA-фолбэк
+// (например, GitHub Pages), для каждого раздела нужна собственная оболочка
+// index.html — иначе прямая ссылка и обновление страницы на /tuning отдают 404.
 const spaRoutes = [
   'tuning',
   'service',
@@ -322,17 +322,17 @@ function spaFallbackPlugin(routes) {
         writeFileSync(join(routeDirectory, 'index.html'), routeHtml);
       }
 
-      // Неизвестный адрес Pages отдаст со статусом 404, а роутер перенаправит
+      // Неизвестный адрес отдаст со статусом 404, а роутер перенаправит
       // на NotFoundPage (catch-all в src/App.jsx).
       const notFoundSeo = {
         title: '404 — Страница не найдена | SST',
         description:
           'Страница не найдена. Возможно, материал был перемещён. Перейдите на главную или откройте базу знаний.',
-        canonical: 'https://maltcevrg.github.io/zc33s/404',
+        canonical: 'https://swiftsporttuning.ru/404',
         ogTitle: '404 — Страница не найдена | SST',
         ogDescription:
           'Страница не найдена. Возможно, материал был перемещён. Перейдите на главную или откройте базу знаний.',
-        ogImage: 'https://maltcevrg.github.io/zc33s/images/main_page-1920.jpg',
+        ogImage: 'https://swiftsporttuning.ru/images/main_page-1920.jpg',
       };
       writeFileSync(join(outDir, '404.html'), injectSeoToHtml(shell, notFoundSeo));
     },
@@ -354,7 +354,7 @@ export default defineConfig({
       name: 'custom-cards',
     }),
   ],
-  base: '/zc33s/',
+  base: '/',
   server: {
     host: '0.0.0.0',
     allowedHosts: true,

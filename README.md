@@ -4,7 +4,7 @@
 
 **Тюнинг, компоненты и база знаний по Suzuki Swift Sport ZC33S**
 
-[Открыть сайт](https://maltcevrg.github.io/zc33s/) · [База знаний](https://maltcevrg.github.io/zc33s/knowledge/) · [Формат карточек](docs/card-format.md)
+[Открыть сайт](https://swiftsporttuning.ru/) · [База знаний](https://swiftsporttuning.ru/knowledge/) · [Формат карточек](docs/card-format.md)
 
 React 18 · Vite 6 · SCSS · RU / EN
 
@@ -35,7 +35,7 @@ npm ci
 npm run dev
 ```
 
-Откройте **http://localhost:5173/zc33s/**. Если порт занят, Vite выведет другой адрес в терминале.
+Откройте **http://localhost:5173/**. Если порт занят, Vite выведет другой адрес в терминале.
 
 Отдельный backend, база данных и настройка `.env` для локального запуска не нужны. Контент хранится в репозитории.
 
@@ -58,7 +58,7 @@ npm run build
 npm run preview
 ```
 
-По умолчанию она доступна по адресу **http://localhost:4173/zc33s/**. `preview` предназначен для локальной проверки, а не для production-хостинга.
+По умолчанию она доступна по адресу **http://localhost:4173/**. `preview` предназначен для локальной проверки, а не для production-хостинга.
 
 ## Структура репозитория
 
@@ -128,10 +128,10 @@ npm run preview
 ```bash
 npm run seed     # один раз: заполнить БД из TuningCards/, CustomCards/ и siteConfig.js
 npm run server   # бэкенд на http://localhost:3001
-npm run dev      # фронтенд на http://localhost:5173/zc33s/
+npm run dev      # фронтенд на http://localhost:5173/
 ```
 
-Откройте **http://localhost:5173/zc33s/admin**. Учётные данные по умолчанию —
+Откройте **http://localhost:5173/admin**. Учётные данные по умолчанию —
 `admin` / `admin12345` (задаются через переменные окружения, см. `.env.example`).
 
 ### Что можно делать в панели
@@ -175,8 +175,8 @@ npm run dev      # фронтенд на http://localhost:5173/zc33s/
    bash scripts/deploy-php.sh /var/www/u3750251/data/zc33s /www/swiftsporttuning.ru
    ```
 
-Сайт будет доступен по `https://swiftsporttuning.ru/zc33s/`, админка — по
-`https://swiftsporttuning.ru/zc33s/admin`.
+Сайт будет доступен по `https://swiftsporttuning.ru/`, админка — по
+`https://swiftsporttuning.ru/admin`.
 
 > **Node.js-путь** (если хостинг поддерживает Node): `npm ci` → `npm run build` →
 > `npm run seed` → включите Node.js-приложение в ISPmanager (файл `server/index.js`,
@@ -187,8 +187,8 @@ npm run dev      # фронтенд на http://localhost:5173/zc33s/
 - База данных — `server/data/db.json` (в `.gitignore`): делайте бэкап и не затирайте при обновлениях кода.
 - Публичные страницы карточек (`/tuning`, `/custom`) берут данные из API, когда бэкенд запущен,
   и автоматически откатываются на встроенные статические данные, если API временно недоступен.
-- Если нужен сайт в корне домена без `/zc33s/`, смените `base` в `vite.config.js` на `'/'`
-  и префикс в `server/index.js`, затем пересоберите.
+- Сайт размещён в **корне домена** (`base: '/'` в `vite.config.js`). Если нужен подкаталог
+  (например, `/zc33s/`), измените `base` на `'/zc33s/'` и `APP_BASE` в бэкенде, затем пересоберите.
 
 Переменные окружения бэкенда описаны в `.env.example`: `PORT`, `JWT_SECRET`,
 `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DB_FILE`.
@@ -271,8 +271,11 @@ npm run test:e2e
 
 ## Публикация
 
-Сайт размещается на **GitHub Pages**: https://maltcevrg.github.io/zc33s/.
+**Primary-deploy — виртуальный хостинг reg.ru** (PHP-бэкенд, ISPmanager).
+Сайт в корне домена: https://swiftsporttuning.ru/ . Скрипт — `scripts/deploy-php.sh`
+(см. [docs/deploy-regru-ispmanager.md](docs/deploy-regru-ispmanager.md)).
 
+Также доступна **GitHub Pages** как альтернатива: https://maltcevrg.github.io/zc33s/ .
 Workflow [`deploy.yml`](.github/workflows/deploy.yml):
 
 1. Проверяет push в `main` и ветки `arena/**`, а также pull request в `main`.
@@ -281,8 +284,24 @@ Workflow [`deploy.yml`](.github/workflows/deploy.yml):
 
 Новые запуски отменяют устаревшие проверки той же ветки через `concurrency`. Право записи в репозиторий предоставлено только заданию публикации.
 
+> На GitHub Pages сайт обычно размещается в подкаталоге (`/zc33s/`). При `base: '/'`
+> deployment в корень Pages потребует отключить workflow или изменить `base` —
+> см. [Базовый путь и прямые ссылки](#базовый-путь-и-прямые-ссылки).
+
 ### Базовый путь и прямые ссылки
 
-В `vite.config.js` задан `base: '/zc33s/'`, а React Router использует его как `basename`. Плагин сборки создаёт HTML-оболочки с SEO-метаданными для маршрутов из `spaRoutes` и файл `404.html`, чтобы поддерживать прямые переходы на GitHub Pages. Это не полноценный серверный рендеринг React.
+В `vite.config.js` задан `base: '/'` — сайт размещается в **корне домена**
+(например, `https://swiftsporttuning.ru/`). React Router использует `basename`
+из `import.meta.env.BASE_URL`, поэтому он автоматически следит за префиксом.
+Плагин сборки создаёт HTML-оболочки с SEO-метаданными для маршрутов из `spaRoutes`
+и файл `404.html`, чтобы поддерживать прямые переходы. Это не полноценный
+серверный рендеринг React.
 
-При переносе сайта на другой домен или путь проверьте `base`, абсолютные URL в SEO-данных и `index.html`, а также адреса в плагине генерации HTML. Для ресурсов в коде используйте `import.meta.env.BASE_URL`, чтобы сохранить работу сайта в подкаталоге.
+При переносе сайта на другой домен проверьте `base`, абсолютные URL в SEO-данных
+(`src/data/seo.js`, `src/i18n/content/seo.js`) и адреса в плагине генерации HTML.
+Для ресурсов в коде используйте `import.meta.env.BASE_URL`, чтобы сохранить
+работу сайта в подкаталоге.
+
+> Если сайт размещается в подкаталоге (например, GitHub Pages по адресу
+> `/zc33s/`), измените `base` на `'/zc33s/'` и `APP_BASE` в бэкенде (`server/config.js`,
+> `server/php/config.php`), затем пересоберите.

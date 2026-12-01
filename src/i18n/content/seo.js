@@ -1,4 +1,4 @@
-const SITE_URL = 'https://maltcevrg.github.io/zc33s';
+const SITE_URL = 'https://swiftsporttuning.ru';
 export const seoContent = {
   ru: {
     '/manual': { title: 'Руководство по ремонту Suzuki Swift Sport ZC33S | SST', description: 'Руководство по ремонту ZC33S: двигатель K14C, подвеска, тормоза, 6MT и 6AT, рулевое управление, кондиционер, SRS, кузов и электрооборудование. Схемы, диагностика, моменты затяжки.', canonical: `${SITE_URL}/manual/`, ogImage: `${SITE_URL}/images/baza-1280.jpg` },

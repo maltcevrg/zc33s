@@ -33,7 +33,8 @@ zc33s_load_env();
 define('PROJECT_ROOT', dirname(dirname(dirname(__FILE__))));
 
 // Базовый префикс сайта (frontend лежит в FRONT_DIR и отдаётся по APP_BASE).
-define('APP_BASE', getenv('APP_BASE') ?: '/zc33s');
+// '/' — сайт в корне домена; '/zc33s' — в подкаталоге.
+define('APP_BASE', getenv('APP_BASE') ?: '/');
 
 // Файл базы данных (JSON). По умолчанию server/data/db.json (как в Node-версии).
 define('DB_FILE', getenv('DB_FILE') ?: PROJECT_ROOT . '/server/data/db.json');

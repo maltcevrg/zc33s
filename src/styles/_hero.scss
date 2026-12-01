@@ -24,10 +24,10 @@ $header-height: 76px !default;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    background-image: var(--hero-bg-jpg, url('https://maltcevrg.github.io/zc33s/images/main_page-1920.jpg'));
+    background-image: var(--hero-bg-jpg, url('https://swiftsporttuning.ru/images/main_page-1920.jpg'));
     background-image: image-set(
-      var(--hero-bg-webp, url('https://maltcevrg.github.io/zc33s/images/main_page-1920.webp')) type('image/webp'),
-      var(--hero-bg-jpg, url('https://maltcevrg.github.io/zc33s/images/main_page-1920.jpg')) type('image/jpeg')
+      var(--hero-bg-webp, url('https://swiftsporttuning.ru/images/main_page-1920.webp')) type('image/webp'),
+      var(--hero-bg-jpg, url('https://swiftsporttuning.ru/images/main_page-1920.jpg')) type('image/jpeg')
     );
     filter: grayscale(.08) contrast(1.08) brightness(.52);
   }

@@ -9,7 +9,7 @@ import { PILOT_IDS } from './pilot.mjs';
 // react-router 7 ships CommonJS and ESM builds; Vite must load the same ESM build as this file (module-sync), or the router context is lost.
 
 test('React reader renders every pilot image, table, diagnostic result and torque anchor',async()=>{
-  const server=await createServer({configFile:false,base:'/zc33s/',esbuild:{jsx:'automatic'},server:{middlewareMode:true},ssr:{resolve:{externalConditions:['module-sync']}},logLevel:'silent'});
+  const server=await createServer({configFile:false,base:'/',esbuild:{jsx:'automatic'},server:{middlewareMode:true},ssr:{resolve:{externalConditions:['module-sync']}},logLevel:'silent'});
   try{
     const page = await server.ssrLoadModule('/src/pages/RepairManualPage.jsx');
     assert.equal(typeof page.default, 'function');
@@ -18,7 +18,7 @@ test('React reader renders every pilot image, table, diagnostic result and torqu
     let html='';
     for(const id of PILOT_IDS){
       const document=JSON.parse(readFileSync(`public/manual/documents/${id}.json`));
-      html+=renderToStaticMarkup(React.createElement(StaticRouter,{basename:'/zc33s',location:'/zc33s/manual/'},React.createElement(ManualContent,{document,targets:index.targets,onOpenImage:()=>{}})));
+      html+=renderToStaticMarkup(React.createElement(StaticRouter,{basename:'/',location:'/manual/'},React.createElement(ManualContent,{document,targets:index.targets,onOpenImage:()=>{}})));
     }
     assert.equal((html.match(/data-source-tag="graphic"/g)||[]).length,12);
     assert.equal((html.match(/<table/g)||[]).length,5);
@@ -26,14 +26,14 @@ test('React reader renders every pilot image, table, diagnostic result and torqu
     assert.equal((html.match(/data-source-tag="action"/g)||[]).length,18);
     assert(html.includes('id="T1H303"'));
     assert(html.includes('18'));assert(html.includes('Нм'));
-    assert(html.includes('/zc33s/manual/?doc=AJPHSB0P1836001#T1H303'));
+    assert(html.includes('/manual/?doc=AJPHSB0P1836001#T1H303'));
     assert(html.includes('rowspan="3"'));
     assert(!html.includes('<object'));assert(!html.includes('<script'));
   }finally{await server.close();}
 });
 
 test('React reader renders every published document with all source images, actions and causes',async()=>{
-  const server=await createServer({configFile:false,base:'/zc33s/',esbuild:{jsx:'automatic'},server:{middlewareMode:true},ssr:{resolve:{externalConditions:['module-sync']}},logLevel:'silent'});
+  const server=await createServer({configFile:false,base:'/',esbuild:{jsx:'automatic'},server:{middlewareMode:true},ssr:{resolve:{externalConditions:['module-sync']}},logLevel:'silent'});
   try{
     const { default:ManualContent }=await server.ssrLoadModule('/src/features/manual/ManualContent.jsx');
     const index=JSON.parse(readFileSync('public/manual/index.json'));
@@ -44,7 +44,7 @@ test('React reader renders every published document with all source images, acti
       const document=JSON.parse(readFileSync(`public/manual/${entry.path}`));
       const countTerms=nodes=>nodes.reduce((n,node)=>typeof node==='string'?n:n+(node.tag==='term')+countTerms(node.children),0);
       terms+=countTerms(document.body);
-      const html=renderToStaticMarkup(React.createElement(StaticRouter,{basename:'/zc33s',location:'/zc33s/manual/'},React.createElement(ManualContent,{document,targets:index.targets,onOpenImage:()=>{}})));
+      const html=renderToStaticMarkup(React.createElement(StaticRouter,{basename:'/',location:'/manual/'},React.createElement(ManualContent,{document,targets:index.targets,onOpenImage:()=>{}})));
       const expected=report.documentSourceCounts[entry.id];
       assert.equal(count(html,/data-source-tag="graphic"/g),expected.graphic||0,`${entry.id} graphic`);
       assert.equal(count(html,/data-source-tag="action"/g),expected.action||0,`${entry.id} action`);
@@ -59,14 +59,14 @@ test('React reader renders every published document with all source images, acti
 });
 
 test('navigation groups sections by chapter and labels variant branches',async()=>{
-  const server=await createServer({configFile:false,base:'/zc33s/',esbuild:{jsx:'automatic'},server:{middlewareMode:true},ssr:{resolve:{externalConditions:['module-sync']}},logLevel:'silent'});
+  const server=await createServer({configFile:false,base:'/',esbuild:{jsx:'automatic'},server:{middlewareMode:true},ssr:{resolve:{externalConditions:['module-sync']}},logLevel:'silent'});
   try{
     const { default:ManualNavigation }=await server.ssrLoadModule('/src/features/manual/ManualNavigation.jsx');
     const { manualContent }=await server.ssrLoadModule('/src/features/manual/manualContent.js');
     const index=JSON.parse(readFileSync('public/manual/index.json'));
     const multi=index.sections.find(s=>s.variants.length>1);
     const selected=index.documents.find(d=>d.sectionId===multi.id);
-    const render=props=>renderToStaticMarkup(React.createElement(StaticRouter,{basename:'/zc33s',location:'/zc33s/manual/'},React.createElement(ManualNavigation,{
+    const render=props=>renderToStaticMarkup(React.createElement(StaticRouter,{basename:'/',location:'/manual/'},React.createElement(ManualNavigation,{
       chapters:index.chapters,sections:index.sections,documents:index.documents,results:[],total:0,searchReady:false,query:'',onQueryChange:()=>{},onShowMore:()=>{},
       selectedId:selected.id,expanded:false,onExpandedChange:()=>{},recent:[],bookmarks:[],onClearRecent:()=>{},labels:manualContent.ru,...props})));
     const html=render();
@@ -85,20 +85,20 @@ test('navigation groups sections by chapter and labels variant branches',async()
 });
 
 test('overview links every section, reference list and continue-reading entry of the published manual',async()=>{
-  const server=await createServer({configFile:false,base:'/zc33s/',esbuild:{jsx:'automatic'},server:{middlewareMode:true},ssr:{resolve:{externalConditions:['module-sync']}},logLevel:'silent'});
+  const server=await createServer({configFile:false,base:'/',esbuild:{jsx:'automatic'},server:{middlewareMode:true},ssr:{resolve:{externalConditions:['module-sync']}},logLevel:'silent'});
   try{
     const { default:ManualOverview }=await server.ssrLoadModule('/src/features/manual/ManualOverview.jsx');
     const { manualOverview }=await server.ssrLoadModule('/src/features/manual/model.js');
     const { manualContent }=await server.ssrLoadModule('/src/features/manual/manualContent.js');
     const index=JSON.parse(readFileSync('public/manual/index.json'));
     const overview=manualOverview(index);
-    const render=recent=>renderToStaticMarkup(React.createElement(StaticRouter,{basename:'/zc33s',location:'/zc33s/manual/'},React.createElement(ManualOverview,{overview,recent,labels:manualContent.ru})));
+    const render=recent=>renderToStaticMarkup(React.createElement(StaticRouter,{basename:'/',location:'/manual/'},React.createElement(ManualOverview,{overview,recent,labels:manualContent.ru})));
     const html=render([]);
     assert.equal(overview.reference.length,3);assert(overview.dtc.length>=9);assert(overview.torque.length>=30);
     assert.equal(overview.chapters.reduce((n,c)=>n+c.sections.length,0),index.sections.length);
     assert.equal(overview.chapters.reduce((n,c)=>n+c.sections.reduce((m,s)=>m+s.count,0),0),index.documents.length);
     assert.equal((html.match(/class="manual-overview__chapter"/g)||[]).length,index.chapters.length);
-    assert.equal((html.match(/href="\/zc33s\/manual\/\?doc=/g)||[]).length,index.sections.length+overview.reference.length+overview.dtc.length+overview.torque.length);
+    assert.equal((html.match(/href="\/manual\/\?doc=/g)||[]).length,index.sections.length+overview.reference.length+overview.dtc.length+overview.torque.length);
     // Sections with two branches name the branch, so both SRS torque lists stay distinguishable.
     const branched=overview.torque.filter(d=>d.section.variants.length>1);
     for(const d of branched)assert(html.includes(` · ${d.variant}</span>`),d.variant);

@@ -5,11 +5,11 @@
  * Обрабатывает:
  *   - /api/*          — JSON-API (auth, cards, articles, media, settings, health)
  *   - /uploads/*      — статика загруженных медиафайлов
- *   - /zc33s/*        — собранный фронтенд (dist) + SPA-fallback
- *   - /               — редирект на /zc33s/
+ *   - APP_BASE/*      — собранный фронтенд (dist) + SPA-fallback
+ *   - /               — редирект на APP_BASE/ (если APP_BASE !== '/')
  *
- * Запуск: web-сервер (ISPmanager) должен route /api/*, /uploads/*, /zc33s/*
- * и / на этот файл. см. .htaccess.
+ * Запуск: web-сервер (ISPmanager) должен route /api/*, /uploads/* и все остальное
+ * на этот файл. см. .htaccess. APP_BASE задаётся в config.php (по умолчанию '/').
  */
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/helpers.php';
@@ -56,12 +56,26 @@ if (strpos($path, '/api/') === 0) {
 }
 
 /* ----------------------------------------------------------------
- * 4. Собраный фронтенд под /zc33s/ + SPA-fallback.
+ * 4. Собраный фронтенд (по APP_BASE) + SPA-fallback.
  * ------------------------------------------------------------- */
-if ($path === APP_BASE . '/' || strpos($path, APP_BASE . '/') === 0) {
-    $rel = substr($path, strlen(APP_BASE));
+if (APP_BASE === '/') {
+    // Сайт в корне домена: любой путь, не попавший в API/uploads выше,
+    // относится к фронтенду.
+    $isAppBase = true;
+} else {
+    $isAppBase = ($path === APP_BASE || $path === APP_BASE . '/'
+        || strpos($path, APP_BASE . '/') === 0);
+}
+
+if ($isAppBase) {
+    // Относительный путь внутри фронтенда.
+    if (APP_BASE === '/') {
+        $rel = $path;
+    } else {
+        $rel = substr($path, strlen(APP_BASE));
+    }
     $rel = ltrim($rel, '/');
-    // Справочник каталога (PDF) — лежит в корне фронтенда.
+    // Физический файл (статика, assets, PDF-каталог).
     $file = FRONT_DIR . '/' . $rel;
     if ($rel !== '' && is_file($file)) {
         $cache = ($rel === 'index.html') ? 0 : 3600;
@@ -76,9 +90,9 @@ if ($path === APP_BASE . '/' || strpos($path, APP_BASE . '/') === 0) {
 }
 
 /* ----------------------------------------------------------------
- * 5. Корень → редирект на /zc33s/.
+ * 5. Корень → редирект на APP_BASE/ (если сайт в подкаталоге).
  * ------------------------------------------------------------- */
-if ($path === '/') {
+if ($path === '/' && APP_BASE !== '/') {
     header('Location: ' . APP_BASE . '/');
     http_response_code(302);
     exit;
