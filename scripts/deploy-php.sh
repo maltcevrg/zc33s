@@ -54,6 +54,25 @@ echo "Проект:      $PROJECT_DIR"
 echo "Корень сайта: $DOCROOT"
 echo
 
+# 0. Документ-рут должен существовать. Если нет — создаём (если есть права).
+if [ ! -d "$DOCROOT" ]; then
+    echo "[i] Документ-рут не существует: $DOCROOT"
+    if mkdir -p "$DOCROOT" 2>/dev/null; then
+        echo "[ok] Документ-рут создан: $DOCROOT"
+    else
+        echo "[!] Не удалось создать $DOCROOT — проверьте права или путь." >&2
+        echo "    В ISPmanager возможно нужно сначала создать каталог сайта." >&2
+        exit 1
+    fi
+fi
+# Проверка на запись.
+if [ ! -w "$DOCROOT" ]; then
+    echo "[!] Документ-рут недоступен для записи: $DOCROOT" >&2
+    echo "    Проверьте права на каталог." >&2
+    exit 1
+fi
+echo "[ok] Документ-рут доступен: $DOCROOT"
+
 # 1. Проверка PHP-бэкенда.
 if [ ! -f "$PHP_BACKEND" ]; then
     echo "[!] Не найден $PHP_BACKEND" >&2
