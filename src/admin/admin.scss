@@ -1,0 +1,186 @@
+// Стили админ-панели. Подключаются только внутри AdminLayout (ленивый чанк).
+.adm-shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  color: #1f2733;
+  background: #f4f6f9;
+}
+
+.adm-sidebar {
+  background: #11151c;
+  color: #e8edf3;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.adm-sidebar__brand {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  margin-bottom: 26px;
+  color: #fff;
+}
+
+.adm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.adm-nav__link {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #c4ccd6;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.adm-nav__link:hover { background: #1d2330; color: #fff; }
+.adm-nav__link.is-active { background: #2b6cff; color: #fff; }
+
+.adm-sidebar__footer {
+  border-top: 1px solid #2a313d;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.adm-sidebar__user { font-size: 13px; color: #9aa6b4; }
+
+.adm-content {
+  padding: 32px 40px;
+  overflow-x: hidden;
+}
+
+.adm-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.adm-page-title { font-size: 26px; font-weight: 700; margin: 0; }
+.adm-loading { padding: 60px; text-align: center; color: #888; }
+
+.adm-muted { color: #8593a3; font-size: 13px; }
+
+.adm-stats { display: flex; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+.adm-stat {
+  background: #fff; border-radius: 12px; padding: 18px 24px; min-width: 130px;
+  box-shadow: 0 1px 3px rgba(20,30,50,0.08);
+}
+.adm-stat__num { display: block; font-size: 28px; font-weight: 700; color: #2b6cff; }
+.adm-stat__label { color: #6b7888; font-size: 13px; }
+
+.adm-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 30px; }
+.adm-quick-card {
+  background: #fff; border-radius: 12px; padding: 20px; text-decoration: none; color: inherit;
+  box-shadow: 0 1px 3px rgba(20,30,50,0.08); transition: transform 0.12s, box-shadow 0.12s;
+}
+.adm-quick-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,30,50,0.12); }
+.adm-quick-card h3 { margin: 0 0 6px; font-size: 16px; }
+
+.adm-panel { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 1px 3px rgba(20,30,50,0.08); }
+.adm-panel h2 { margin-top: 0; font-size: 18px; }
+.adm-list { margin: 0; padding-left: 18px; color: #515c6b; line-height: 1.7; }
+
+// Кнопки
+.adm-btn {
+  border: none; border-radius: 8px; padding: 9px 16px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: filter 0.12s, background 0.12s; font-family: inherit;
+}
+.adm-btn:disabled { opacity: 0.6; cursor: default; }
+.adm-btn--primary { background: #2b6cff; color: #fff; }
+.adm-btn--primary:hover:not(:disabled) { filter: brightness(1.07); }
+.adm-btn--secondary { background: #e7edf6; color: #1f2733; }
+.adm-btn--ghost { background: transparent; color: #41506a; border: 1px solid #cdd6e2; }
+.adm-btn--ghost:hover { background: #eef2f8; }
+.adm-btn--danger { background: #ffe9ec; color: #c0253a; }
+.adm-btn--danger:hover { background: #ffd9de; }
+
+// Поля формы
+.adm-form { max-width: 860px; display: flex; flex-direction: column; gap: 16px; }
+.adm-form__row { display: flex; gap: 16px; flex-wrap: wrap; }
+.adm-form__row > * { flex: 1; min-width: 200px; }
+.adm-form__section { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 1px 3px rgba(20,30,50,0.06); }
+.adm-form__details { background: #fff; border-radius: 12px; padding: 6px 18px; box-shadow: 0 1px 3px rgba(20,30,50,0.06); }
+.adm-form__details summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+.adm-form__actions { display: flex; gap: 12px; margin-top: 8px; }
+.adm-lang-head { font-size: 15px; margin: 18px 0 4px; color: #2b3850; }
+
+.adm-field { display: flex; flex-direction: column; gap: 6px; }
+.adm-field__label { font-size: 13px; font-weight: 600; color: #374257; }
+.adm-field__hint { font-size: 12px; color: #8b97a6; }
+.adm-input, .adm-textarea {
+  border: 1px solid #cdd6e2; border-radius: 8px; padding: 10px 12px; font-size: 14px;
+  font-family: inherit; background: #fff; color: #1f2733; width: 100%; box-sizing: border-box;
+}
+.adm-input:focus, .adm-textarea:focus { outline: none; border-color: #2b6cff; box-shadow: 0 0 0 3px rgba(43,108,255,0.15); }
+.adm-textarea { resize: vertical; line-height: 1.5; }
+
+.adm-error { background: #ffe9ec; color: #c0253a; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+.adm-success { background: #e7f7ec; color: #1d7a3f; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+
+// Таблицы
+.adm-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,30,50,0.06); }
+.adm-table th, .adm-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+.adm-table th { background: #f7f9fc; color: #5b6677; font-weight: 600; }
+.adm-table tr:last-child td { border-bottom: none; }
+.adm-table__actions { display: flex; gap: 8px; white-space: nowrap; }
+.adm-link { background: none; border: none; color: #2b6cff; cursor: pointer; font-size: 14px; padding: 0; font-family: inherit; text-decoration: underline; }
+
+.adm-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.adm-tabs button { border: 1px solid #cdd6e2; background: #fff; border-radius: 8px; padding: 7px 14px; cursor: pointer; font-size: 13px; font-family: inherit; color: #41506a; }
+.adm-tabs button.is-active { background: #2b6cff; color: #fff; border-color: #2b6cff; }
+
+.adm-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.adm-badge--published { background: #e7f7ec; color: #1d7a3f; }
+.adm-badge--draft { background: #fff3df; color: #a9701a; }
+
+// Изображения
+.adm-imagepicker__selected { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.adm-thumb { width: 120px; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background: #fff; }
+.adm-thumb img { width: 100%; height: 90px; object-fit: cover; display: block; }
+.adm-thumb__actions { display: flex; justify-content: center; gap: 4px; padding: 4px; }
+.adm-thumb__actions button { border: none; background: #eef2f8; border-radius: 6px; width: 26px; height: 24px; cursor: pointer; font-size: 14px; color: #41506a; }
+.adm-thumb__remove { color: #c0253a !important; background: #ffe9ec !important; }
+.adm-thumb__alt { width: 100%; border: none; border-top: 1px solid #eef1f5; padding: 5px 8px; font-size: 11px; box-sizing: border-box; }
+.adm-imagepicker__controls { display: flex; gap: 10px; flex-wrap: wrap; }
+.adm-imagepicker__library { margin-top: 16px; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(20,30,50,0.06); }
+.adm-library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; margin-top: 10px; }
+.adm-library-item { border: 2px solid transparent; border-radius: 8px; overflow: hidden; padding: 0; cursor: pointer; background: #f1f4f8; }
+.adm-library-item img { width: 100%; height: 70px; object-fit: cover; display: block; }
+.adm-library-item.is-selected { border-color: #2b6cff; opacity: 0.6; }
+
+// Медиабиблиотека
+.adm-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.adm-media-item { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,30,50,0.08); }
+.adm-media-item img { width: 100%; height: 150px; object-fit: cover; display: block; }
+.adm-media-item__name { padding: 8px 12px; font-size: 12px; color: #6b7888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adm-media-item__actions { display: flex; gap: 6px; padding: 0 10px 10px; }
+.adm-media-item__actions .adm-btn { flex: 1; padding: 6px 8px; font-size: 12px; }
+
+// Логин
+.adm-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #11151c; font-family: 'Montserrat', system-ui, sans-serif; }
+.adm-login__card { background: #fff; border-radius: 16px; padding: 36px; width: 360px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 14px; }
+.adm-login__title { margin: 0; font-size: 22px; }
+.adm-login .adm-field { gap: 6px; }
+
+@media (max-width: 720px) {
+  .adm-shell { grid-template-columns: 1fr; }
+  .adm-sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .adm-nav { flex-direction: row; flex-wrap: wrap; }
+  .adm-sidebar__footer { border: none; flex-direction: row; align-items: center; }
+  .adm-content { padding: 20px; }
+}

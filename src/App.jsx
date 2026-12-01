@@ -20,6 +20,17 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const CatalogApp = lazy(() => import('./CatalogApp'));
 const RepairManualPage = lazy(() => import('./pages/RepairManualPage'));
 
+// Админ-панель (ленивая загрузка, чтобы не раздувать публичный бандл).
+const AdminLayout = lazy(() => import('./admin/AdminLayout'));
+const AdminLogin = lazy(() => import('./admin/AdminLogin'));
+const Dashboard = lazy(() => import('./admin/pages/Dashboard'));
+const CardsManager = lazy(() => import('./admin/pages/CardsManager'));
+const CardEditor = lazy(() => import('./admin/pages/CardEditor'));
+const ArticlesManager = lazy(() => import('./admin/pages/ArticlesManager'));
+const ArticleEditor = lazy(() => import('./admin/pages/ArticleEditor'));
+const MediaLibrary = lazy(() => import('./admin/pages/MediaLibrary'));
+const SettingsEditor = lazy(() => import('./admin/pages/SettingsEditor'));
+
 function App() {
   return (
     <Routes>
@@ -40,6 +51,25 @@ function App() {
         <Route path="legal" element={<LegalPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
+
+      {/* Админ-панель — отдельный layout без публичной шапки/подвала. */}
+      <Route path="/admin" element={
+        <ErrorBoundary><Suspense fallback={<PageLoading />}><AdminLayout /></Suspense></ErrorBoundary>
+      }>
+        <Route index element={<Dashboard />} />
+        <Route path="cards" element={<CardsManager />} />
+        <Route path="cards/new" element={<CardEditor />} />
+        <Route path="cards/:id" element={<CardEditor />} />
+        <Route path="articles" element={<ArticlesManager />} />
+        <Route path="articles/new" element={<ArticleEditor />} />
+        <Route path="articles/:id" element={<ArticleEditor />} />
+        <Route path="media" element={<MediaLibrary />} />
+        <Route path="settings" element={<SettingsEditor />} />
+      </Route>
+      <Route path="/admin/login" element={
+        <ErrorBoundary><Suspense fallback={<PageLoading />}><AdminLogin /></Suspense></ErrorBoundary>
+      } />
+
       <Route
         path="/catalog/*"
         element={

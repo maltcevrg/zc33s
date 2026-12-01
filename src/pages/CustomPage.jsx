@@ -4,10 +4,12 @@ import ProductCards from '../components/ProductCards';
 import TelegramCta from '../components/TelegramCta';
 import { useLanguage } from '../i18n/I18nContext';
 import useCards from '../i18n/useCards';
+import { useLiveCards } from '../useLiveContent';
 
 function CustomPage() {
   const { t } = useLanguage();
-  const cards = useCards(customCards);
+  const liveCards = useLiveCards('custom', customCards);
+  const cards = useCards(liveCards);
   return (
     <section className="page tuning-page">
       <h1 className="page__title">{t('custom.title')}</h1>
