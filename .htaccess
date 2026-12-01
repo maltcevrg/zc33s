@@ -3,6 +3,10 @@
 # Реальные статические файлы (js/css/img/pdf/сборка фронтенда) отдаются напрямую,
 # всё остальное (API, /uploads fallback, SPA-маршруты, корень) — в index.php.
 
+# Apache + PHP-FPM/FastCGI отбрасывает заголовок Authorization по умолчанию.
+# Передаём его PHP через REDIRECT_HTTP_AUTHORIZATION (бэкенд читает его в require_auth).
+SetEnvIf Authorization . REDIRECT_HTTP_AUTHORIZATION=$http_authorization
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /

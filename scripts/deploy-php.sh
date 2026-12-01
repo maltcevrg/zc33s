@@ -156,6 +156,11 @@ echo "[ok] Wrapper записан: $DOCROOT/index.php"
 # 5. Создание .htaccess (фронт-контроллер) в корне сайта.
 cat > "$DOCROOT/.htaccess" <<'EOF'
 # Фронт-контроллер PHP-бэкенда (авто-сгенерирован scripts/deploy-php.sh).
+
+# Apache + PHP-FPM/FastCGI отбрасывает заголовок Authorization по умолчанию.
+# Передаём его PHP через REDIRECT_HTTP_AUTHORIZATION (бэкенд его читает в require_auth).
+SetEnvIf Authorization . REDIRECT_HTTP_AUTHORIZATION=$http_authorization
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
