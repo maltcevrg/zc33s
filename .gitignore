@@ -25,3 +25,7 @@ server/data/
 .env
 .env.local
 public/uploads/
+
+# Build artifacts (local upload packages, not part of repo)
+dist-build.zip
+dist.zip
