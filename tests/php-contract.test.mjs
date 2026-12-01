@@ -155,3 +155,43 @@ test('slugify: кириллица транслитерируется как в s
   assert.strictEqual(slugify('Турбина GR39', 'fb'), 'turbina-gr39');
   assert.strictEqual(slugify('', 'fallback'), 'fallback');
 });
+
+// ---- логика serving-a фронтенда (повторяет server/php/index.php стр. 4) ----
+function resolveFrontendPath(path, appBase) {
+  // Возвращает относительный путь внутри фронтенда, если путь попадает под APP_BASE,
+  // иначе null. Реплика ветки serving-a из index.php.
+  let isAppBase;
+  if (appBase === '/') {
+    isAppBase = true;
+  } else {
+    isAppBase =
+      path === appBase ||
+      path === appBase + '/' ||
+      path.indexOf(appBase + '/') === 0;
+  }
+  if (!isAppBase) return null;
+  let rel;
+  if (appBase === '/') {
+    rel = path;
+  } else {
+    rel = path.substring(appBase.length);
+  }
+  return rel.replace(/^\/+/, '');
+}
+
+test('frontend serving (APP_BASE=/): корень и любые маршруты попадают в фронтенд', () => {
+  assert.strictEqual(resolveFrontendPath('/', '/'), '');
+  assert.strictEqual(resolveFrontendPath('/tuning', '/'), 'tuning');
+  assert.strictEqual(resolveFrontendPath('/knowledge/zc33s-faq', '/'), 'knowledge/zc33s-faq');
+  assert.strictEqual(resolveFrontendPath('/admin', '/'), 'admin');
+  assert.strictEqual(resolveFrontendPath('/assets/index.js', '/'), 'assets/index.js');
+});
+
+test('frontend serving (APP_BASE=/zc33s): корневой путь НЕ попадает в фронтенд', () => {
+  assert.strictEqual(resolveFrontendPath('/', '/zc33s'), null);
+  assert.strictEqual(resolveFrontendPath('/tuning', '/zc33s'), null);
+  assert.strictEqual(resolveFrontendPath('/zc33s', '/zc33s'), '');
+  assert.strictEqual(resolveFrontendPath('/zc33s/', '/zc33s'), '');
+  assert.strictEqual(resolveFrontendPath('/zc33s/tuning', '/zc33s'), 'tuning');
+});
+

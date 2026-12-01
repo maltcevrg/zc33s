@@ -127,6 +127,14 @@ EOF
 chmod 0644 "$DOCROOT/.htaccess"
 echo "[ok] .htaccess записан: $DOCROOT/.htaccess"
 
+# 5b. Удаляем placeholder index.html из корня сайта (ISPmanager часто
+#     создаёт дефолтную index.html). Иначе Apache отдаёт её вместо
+#     PHP-wrapper-а на корневом пути /.
+if [ -f "$DOCROOT/index.html" ]; then
+    rm -f "$DOCROOT/index.html"
+    echo "[i] Удалена placeholder index.html из корня сайта"
+fi
+
 # 6. Проверка БД.
 if [ ! -f "$DB_FILE" ]; then
     if [ "$RUN_SEED" = "1" ]; then
@@ -146,6 +154,6 @@ echo "[ok] Медиа-папка: $UPLOAD_DIR"
 
 echo
 echo "=== Деплой завершён ==="
-echo "Сайт:     https://swiftsporttuning.ru/zc33s/"
-echo "Админка:  https://swiftsporttuning.ru/zc33s/admin"
+echo "Сайт:     https://swiftsporttuning.ru/"
+echo "Админка:  https://swiftsporttuning.ru/admin"
 echo "Вход:     admin / (пароль из .env или seed: admin12345)"

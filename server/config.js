@@ -29,6 +29,11 @@ export const config = {
   // Публичный префикс для ссылок на медиа.
   uploadPublicPath: '/uploads',
 
+  // Базовый префикс сайта (frontend отдаётся по этому пути):
+  // '/' — сайт в корне домена; '/zc33s' — в подкаталоге.
+  // Совпадает с base в vite.config.js.
+  appBase: process.env.APP_BASE || '/',
+
   // Корень статического фронтенда (собранный Vite build) для production-режима.
   distDir: resolve(rootDir, 'dist'),
 

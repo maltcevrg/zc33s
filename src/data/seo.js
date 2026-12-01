@@ -4,7 +4,7 @@
 
 import { seoContent } from '../i18n/content/seo.js';
 
-export const SITE_URL = 'https://maltcevrg.github.io/zc33s';
+export const SITE_URL = 'https://swiftsporttuning.ru';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/main_page-1920.jpg`;
 
 export const SEO_DATA = seoContent.ru;
@@ -23,12 +23,10 @@ const FALLBACK = {
 };
 
 export function getSeoForPath(pathname, lang = 'ru') {
-  // Нормализуем путь: убираем завершающий слэш, если он не корневой
+  // Нормализуем путь: убираем завершающий слэш, если он не корневой.
+  // Сайт лежит в корне домена (base: '/'), поэтому дополнительная
+  // нормализация префикса не требуется.
   let clean = pathname.replace(/\/$/, '') || '/';
-  // Если зашли по префиксу /zc33s (base path)
-  if (clean.startsWith('/zc33s')) {
-    clean = clean.slice('/zc33s'.length) || '/';
-  }
 
   const dictionary = seoContent[lang] || seoContent.ru;
   const found = dictionary[clean];

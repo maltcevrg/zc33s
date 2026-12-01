@@ -32,17 +32,25 @@ app.use('/api/settings', settingsRoutes);
 app.get('/api/health', (req, res) => res.json({ ok: true, time: new Date().toISOString() }));
 
 // В production отдаём собранный фронтенд (Vite build) с SPA-fallback.
-// Так как base: '/zc33s/', файлы лежат в dist/ корне, а URL-ы начинаются с /zc33s/.
-// Поэтому монтируем статику по префиксу /zc33s и отдаём dist/index.html для SPA-маршрутов.
+// base в vite.config.js задаёт префикс: '/' — сайт в корне домена,
+// '/zc33s' — в подкаталоге. Статику монтируем по этому префиксу.
+const basePrefix = config.appBase || '/';
 if (existsSync(config.distDir)) {
-  app.use('/zc33s', express.static(config.distDir, { maxAge: '1h' }));
-  app.get('/zc33s/*', (req, res) => {
+  if (basePrefix !== '/') {
+    app.use(basePrefix, express.static(config.distDir, { maxAge: '1h' }));
+  } else {
+    app.use(express.static(config.distDir, { maxAge: '1h' }));
+  }
+  // SPA-fallback: любой несуществующий путь → index.html.
+  app.get(`${basePrefix === '/' ? '/' : basePrefix}/*`, (req, res) => {
     const shell = join(config.distDir, 'index.html');
     if (existsSync(shell)) res.sendFile(shell);
     else res.status(404).send('Сборка не найдена. Выполните npm run build.');
   });
-  // Корень перенаправляем на /zc33s/, где расположен сайт.
-  app.get('/', (req, res) => res.redirect('/zc33s/'));
+  // Если сайт в подкаталоге — корень перенаправляет на префикс.
+  if (basePrefix !== '/') {
+    app.get('/', (req, res) => res.redirect(`${basePrefix}/`));
+  }
 }
 
 // Централизованная обработка ошибок.
