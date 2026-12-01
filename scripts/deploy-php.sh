@@ -21,20 +21,28 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DOCROOT="/www/swiftsporttuning.ru"
 RUN_SEED=0
+ARG1=""
+ARG2=""
 
+# Явные аргументы: --project <path> --docroot <path> --seed
+# Или позиционные: 1-й аргумент = проект, 2-й = корень сайта.
 while [ $# -gt 0 ]; do
     case "$1" in
         --seed) RUN_SEED=1; shift ;;
+        --project) PROJECT_DIR="${2:?--project требует значение}"; shift 2 ;;
+        --docroot) DOCROOT="${2:?--docroot требует значение}"; shift 2 ;;
         -*) echo "Неизвестный параметр: $1" >&2; exit 1 ;;
         *)
-            if [ "$DOCROOT" = "/www/swiftsporttuning.ru" ] && [ "$1" != "$DOCROOT" ]; then
-                DOCROOT="$1"; shift
-            else
-                PROJECT_DIR="$1"; shift
-            fi
-            ;;
+            if [ -z "$ARG1" ]; then ARG1="$1"
+            elif [ -z "$ARG2" ]; then ARG2="$1"
+            else echo "Слишком много позиционных аргументов: $1" >&2; exit 1; fi
+            shift ;;
     esac
 done
+
+# Применяем позиционные аргументы (проект, затем корень сайта).
+[ -n "${ARG1:-}" ] && PROJECT_DIR="$ARG1"
+[ -n "${ARG2:-}" ] && DOCROOT="$ARG2"
 
 PHP_BACKEND="$PROJECT_DIR/server/php/index.php"
 DB_FILE="$PROJECT_DIR/server/data/db.json"
