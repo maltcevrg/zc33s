@@ -96,6 +96,26 @@ if [ ! -f "$DIST_DIR/index.html" ]; then
 fi
 echo "[ok] Фронтенд: $DIST_DIR"
 
+# 3b. Синхронизация статического контента из public/ в dist/.
+#    Vite копирует public/ в корень dist/ при сборке. Большие ресурсы
+#    (manual, images, PDF) не меняются между сборками — если их нет в dist/
+#    (например, при дельтном обновлении без полной пересборки), скопируем
+#    их из public/, чтобы не загружать их повторно.
+PUBLIC_DIR="$PROJECT_DIR/public"
+if [ -d "$PUBLIC_DIR" ]; then
+    for item in manual images; do
+        if [ -d "$PUBLIC_DIR/$item" ] && [ ! -d "$DIST_DIR/$item" ]; then
+            echo "[i] Синхронизирую public/$item -> dist/$item"
+            cp -a "$PUBLIC_DIR/$item" "$DIST_DIR/"
+        fi
+    done
+    # PDF-справочник и другие файлы корня public/.
+    if [ ! -f "$DIST_DIR/zc33s_catalog_s.pdf" ] && [ -f "$PUBLIC_DIR/zc33s_catalog_s.pdf" ]; then
+        echo "[i] Синхронизирую public/zc33s_catalog_s.pdf -> dist/"
+        cp -a "$PUBLIC_DIR/zc33s_catalog_s.pdf" "$DIST_DIR/"
+    fi
+fi
+
 # 4. Создание wrapper-файла index.php в корне сайта.
 cat > "$DOCROOT/index.php" <<EOF
 <?php
