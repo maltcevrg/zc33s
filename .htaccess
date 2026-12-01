@@ -1,0 +1,21 @@
+# Фронт-контроллер PHP-бэкенда.
+# Розмещать в корне сайта (документ-рут), точка входа — server/php/index.php.
+# Реальные статические файлы (js/css/img/pdf/сборка фронтенда) отдаются напрямую,
+# всё остальное (API, /uploads fallback, /zc33s SPA, /) — в index.php.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Физически существующие файлы и каталоги — отдаём как есть.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Все остальные запросы → PHP-бэкенд.
+    RewriteRule ^ server/php/index.php [L]
+</IfModule>
+
+<Files "server/php/index.php">
+    SetHandler application/x-httpd-php
+</Files>

@@ -12,7 +12,7 @@
     "seed": "node server/seed.js",
     "check:anchors": "node scripts/check-article-anchors.mjs",
     "preview": "vite preview",
-    "test": "node --test tests/unit/*.test.js",
+    "test": "node --test tests/unit/*.test.js tests/php-contract.test.mjs",
     "test:e2e": "playwright test",
     "manual:import": "node scripts/manual/import.mjs",
     "manual:check": "node scripts/manual/check.mjs",
