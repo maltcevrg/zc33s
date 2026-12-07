@@ -87,4 +87,56 @@ export function updateDocumentSeo(meta) {
   setMetaTag('name', 'twitter:title', meta.ogTitle || meta.title);
   setMetaTag('name', 'twitter:description', meta.ogDescription || meta.description);
   setMetaTag('name', 'twitter:image', meta.ogImage || DEFAULT_OG_IMAGE);
+
+  // Структурированные данные (JSON-LD): Organization + WebSite + WebPage/Article.
+  const canonical = meta.canonical || (SITE_URL + '');
+  const isArticle = typeof canonical === 'string' && canonical.indexOf('/knowledge/') !== -1;
+  const graph = [
+    {
+      '@type': 'Organization',
+      name: 'Swift Sport Tuning',
+      url: SITE_URL,
+      sameAs: ['https://t.me/+1hplL5z7qHo4Nzdi'],
+      description:
+        'Тюнинг, прошивки ECU, компоненты и техническая база по Suzuki Swift Sport ZC33S.',
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Swift Sport Tuning',
+      url: SITE_URL,
+      inLanguage: 'ru-RU',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: SITE_URL + '/catalog?query={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ];
+  if (isArticle) {
+    graph.push({
+      '@type': 'Article',
+      headline: meta.title,
+      description: meta.description,
+      image: meta.ogImage || DEFAULT_OG_IMAGE,
+      inLanguage: 'ru-RU',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      publisher: { '@type': 'Organization', name: 'Swift Sport Tuning', url: SITE_URL },
+    });
+  } else {
+    graph.push({
+      '@type': 'WebPage',
+      name: meta.title,
+      description: meta.description,
+      url: canonical,
+      inLanguage: 'ru-RU',
+      image: meta.ogImage || DEFAULT_OG_IMAGE,
+    });
+  }
+  let ld = document.querySelector('script[type="application/ld+json"]');
+  if (!ld) {
+    ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    document.head.appendChild(ld);
+  }
+  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }

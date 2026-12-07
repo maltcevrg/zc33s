@@ -154,6 +154,9 @@ export const translations = {
       copyright: 'Swift Sport Tuning. Все права защищены.',
       disclaimer:
         'Сайт — информационный каталог: заказы и платежи через сайт не принимаются. Фотографии и цены сами по себе не определяют правовой статус конкретных отношений.',
+      antiFraudTitle: 'Официальный тюнинг — только мы',
+      antiFraudBody:
+        'Swift Sport Tuning — единственный проект, который занимается тюнингом и доработками Suzuki Swift Sport ZC33S. У нас нет дилеров и представителей: все работы выполняем мы прямо. Будьте внимательны — в сети появились подражатели и мошенники, продающие «тюнинг» неизвестно чего за деньги. Мы не связаны с ними, не продаём через посредников и не отвечаем за их услуги. Проверяйте источник и обращайтесь только по нашим официальным контактам.',
     },
     tuning: {
       title: 'Прошивки',
@@ -456,6 +459,9 @@ export const translations = {
       copyright: 'Swift Sport Tuning. All rights reserved.',
       disclaimer:
         'This site is an informational catalog: orders and payments are not processed via the website. Photos and prices alone do not determine the legal status of any specific relationship.',
+      antiFraudTitle: 'Official tuning — only us',
+      antiFraudBody:
+        'Swift Sport Tuning is the only project that performs tuning and modifications for Suzuki Swift Sport ZC33S. We have no dealers or representatives: all work is done directly by us. Be aware — copycats and scammers have appeared online selling "tuning" of unknown content for money. We are not affiliated with them, do not sell through intermediaries, and are not responsible for their services. Verify the source and contact us only through our official channels.',
     },
     tuning: {
       title: 'ECU Tunes',

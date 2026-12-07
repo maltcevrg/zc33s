@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { extname, join, relative, resolve, sep } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { getSeoForPath } from './src/data/seo.js';
+import { getSeoForPath, SITE_URL } from './src/data/seo.js';
 
 const imageExtensions = new Set(['.avif', '.gif', '.jpeg', '.jpg', '.png', '.svg', '.webp']);
 const collator = new Intl.Collator('ru', { numeric: true });
@@ -242,7 +242,7 @@ const spaRoutes = [
   'knowledge/hardware',
 ];
 
-function injectSeoToHtml(html, seo) {
+function injectSeoToHtml(html, seo, jsonLd) {
   if (!seo) return html;
   let result = html;
   if (seo.title) {
@@ -296,7 +296,99 @@ function injectSeoToHtml(html, seo) {
       `<meta name="twitter:image" content="${seo.ogImage}" />`
     );
   }
+  if (jsonLd) {
+    const ldTag = `<script type="application/ld+json">${JSON.stringify(
+      jsonLd
+    )}</script>`;
+    if (/<\/head>/i.test(result)) {
+      result = result.replace(/<\/head>/i, `${ldTag}\n    </head>`);
+    } else {
+      result = `${ldTag}\n${result}`;
+    }
+  }
   return result;
+}
+
+// --- Структурированные данные (JSON-LD) для поисковой оптимизации ---
+const ORG_NAME = 'Swift Sport Tuning';
+const TELEGRAM_URL = 'https://t.me/+1hplL5z7qHo4Nzdi';
+
+/** Организация + сайт (универсальные, на всех страницах). */
+function globalJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: ORG_NAME,
+        url: SITE_URL,
+        sameAs: [TELEGRAM_URL],
+        description:
+          'Тюнинг, прошивки ECU, компоненты и техническая база по Suzuki Swift Sport ZC33S.',
+      },
+      {
+        '@type': 'WebSite',
+        name: ORG_NAME,
+        url: SITE_URL,
+        inLanguage: 'ru-RU',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE_URL}/catalog?query={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
+  };
+}
+
+/** JSON-LD для конкретного маршрута: WebPage, для статей — Article. */
+function routeJsonLd(routePath, seo) {
+  const url = `${SITE_URL}${routePath === '/' ? '/' : routePath}`;
+  const graph = globalJsonLd()['@graph'];
+
+  if (routePath.startsWith('/knowledge/')) {
+    graph.push({
+      '@type': 'Article',
+      headline: seo.title,
+      description: seo.description,
+      image: seo.ogImage,
+      inLanguage: 'ru-RU',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      publisher: { '@type': 'Organization', name: ORG_NAME, url: SITE_URL },
+    });
+  } else {
+    graph.push({
+      '@type': 'WebPage',
+      name: seo.title,
+      description: seo.description,
+      url,
+      inLanguage: 'ru-RU',
+      image: seo.ogImage,
+      about: 'Suzuki Swift Sport ZC33S tuning, ECU tunes and components',
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+/** Строит sitemap.xml из маршрутов. */
+function buildSitemapXml(routes) {
+  const now = new Date().toISOString();
+  const entries = ['/']
+    .concat(routes.map((r) => `/${r}`))
+    .map((path) => {
+      const priority = path === '/' ? '1.0' : path.startsWith('/knowledge/') ? '0.8' : '0.9';
+      return [
+        `  <url>`,
+        `    <loc>${SITE_URL}${path}</loc>`,
+        `    <lastmod>${now.slice(0, 10)}</lastmod>`,
+        `    <changefreq>weekly</changefreq>`,
+        `    <priority>${priority}</priority>`,
+        `  </url>`,
+      ].join('\n');
+    });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join(
+    '\n'
+  )}\n</urlset>\n`;
 }
 
 function spaFallbackPlugin(routes) {
@@ -318,9 +410,18 @@ function spaFallbackPlugin(routes) {
         mkdirSync(routeDirectory, { recursive: true });
         const routePath = route.startsWith('/') ? route : `/${route}`;
         const routeSeo = getSeoForPath(routePath);
-        const routeHtml = injectSeoToHtml(shell, routeSeo);
+        const routeLd = routeJsonLd(routePath, routeSeo);
+        const routeHtml = injectSeoToHtml(shell, routeSeo, routeLd);
         writeFileSync(join(routeDirectory, 'index.html'), routeHtml);
       }
+
+      // Home page — JSON-LD Organization + WebSite + WebPage.
+      const homeSeo = getSeoForPath('/');
+      const homeHtml = injectSeoToHtml(shell, homeSeo, routeJsonLd('/', homeSeo));
+      writeFileSync(join(outDir, 'index.html'), homeHtml);
+
+      // sitemap.xml для индексации поисковиками.
+      writeFileSync(join(outDir, 'sitemap.xml'), buildSitemapXml(routes));
 
       // Неизвестный адрес отдаст со статусом 404, а роутер перенаправит
       // на NotFoundPage (catch-all в src/App.jsx).
@@ -334,7 +435,11 @@ function spaFallbackPlugin(routes) {
           'Страница не найдена. Возможно, материал был перемещён. Перейдите на главную или откройте базу знаний.',
         ogImage: 'https://swiftsporttuning.ru/images/main_page-1920.jpg',
       };
-      writeFileSync(join(outDir, '404.html'), injectSeoToHtml(shell, notFoundSeo));
+      const notFoundJsonLd = routeJsonLd('/404', notFoundSeo);
+      writeFileSync(
+        join(outDir, '404.html'),
+        injectSeoToHtml(shell, notFoundSeo, notFoundJsonLd)
+      );
     },
   };
 }
