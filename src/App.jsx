@@ -58,10 +58,11 @@ function App() {
       }>
         <Route index element={<Dashboard />} />
         <Route path="cards" element={<CardsManager />} />
-        <Route path="cards/new" element={<CardEditor />} />
+        {/* cards/:id захватывает и "new" — CardEditor/ArticleEditor проверяют id === 'new'.
+            Статический cards/new здесь не нужен: он имел бы приоритет и не давал
+            useParams() вернуть id, сбивая isNew в false. */}
         <Route path="cards/:id" element={<CardEditor />} />
         <Route path="articles" element={<ArticlesManager />} />
-        <Route path="articles/new" element={<ArticleEditor />} />
         <Route path="articles/:id" element={<ArticleEditor />} />
         <Route path="media" element={<MediaLibrary />} />
         <Route path="settings" element={<SettingsEditor />} />
