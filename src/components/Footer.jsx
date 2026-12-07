@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CONSULTATIONS_PATH, TELEGRAM_URL } from '../data/siteConfig';
 import { useLanguage } from '../i18n/I18nContext';
+import AntiFraudNotice from './AntiFraudNotice';
 
 function Footer() {
   const { t } = useLanguage();
@@ -103,6 +104,11 @@ function Footer() {
               </ul>
             </div>
           </div>
+        </div>
+
+        {/* Антифрод-предупреждение (на всех страницах): единственный тюнинг, нет дилеров */}
+        <div className="footer__anti-fraud">
+          <AntiFraudNotice variant="compact" />
         </div>
 
         {/* Нижняя строка: дисклеймер и копирайт */}

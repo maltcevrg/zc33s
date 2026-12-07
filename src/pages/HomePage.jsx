@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import TelegramCta from '../components/TelegramCta';
 import TuningLevels from '../components/TuningLevels';
+import AntiFraudNotice from '../components/AntiFraudNotice';
 import { useLanguage } from '../i18n/I18nContext';
 
 const imageUrl = (name) => `${import.meta.env.BASE_URL}images/${name}`;
@@ -74,6 +75,11 @@ function HomePage() {
             note={t('home.heroCtaNoteLong')}
           />
         </div>
+      </section>
+
+      {/* ===== Антифрод-предупреждение: единственный тюнинг, нет дилеров ===== */}
+      <section className="home__anti-fraud">
+        <AntiFraudNotice />
       </section>
 
       {/* ===== Уровни тюнинга ===== */}
