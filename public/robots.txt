@@ -1,0 +1,10 @@
+# robots.txt — Swift Sport Tuning
+# Разрешаем индексацию всех разделов сайта.
+User-agent: *
+Allow: /
+
+# Не индексируем админ-панель и технические эндпоинты.
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://swiftsporttuning.ru/sitemap.xml
