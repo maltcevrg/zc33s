@@ -80,7 +80,7 @@ $header-height: 76px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overflow-y: scroll; background: var(--color-bg); }
+html { scroll-behavior: smooth; overflow-y: scroll; overflow-x: hidden; background: var(--color-bg); }
 body {
   min-height: 100vh;
   display: flex;
