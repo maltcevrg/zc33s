@@ -115,6 +115,7 @@ export const translations = {
       contacts: {
         title: 'Контакты',
         allRussia: 'Всероссийский чат',
+        allRussiaSub: 'Тюнинг, обсуждения, барахолка',
         devFirmware: 'Разработчик прошивок',
         floodChat: 'Дополнительный чат — флудилка',
       },
@@ -421,6 +422,7 @@ export const translations = {
       contacts: {
         title: 'Contacts',
         allRussia: 'All-Russia Chat',
+        allRussiaSub: 'Tuning, discussion, marketplace',
         devFirmware: 'Firmware Developer',
         floodChat: 'Extra Chat — Flood',
       },

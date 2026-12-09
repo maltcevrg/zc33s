@@ -39,6 +39,7 @@ function HomePage() {
   const contacts = [
     {
       label: t('home.contacts.allRussia'),
+      subtitle: t('home.contacts.allRussiaSub'),
       link: 'https://t.me/Zc33sTUN',
     },
     {
@@ -155,7 +156,12 @@ function HomePage() {
               <span className="contact-card__icon">
                 <img src={`${imageUrl('telegram.svg')}?v=2`} alt="" className="contact-card__tg-icon" />
               </span>
-              {c.label && <span className="contact-card__label">{c.label}</span>}
+              {c.label && (
+                <span className="contact-card__label">
+                  <span className="contact-card__label-main">{c.label}</span>
+                  {c.subtitle && <span className="contact-card__sublabel">{c.subtitle}</span>}
+                </span>
+              )}
             </a>
           ))}
         </div>

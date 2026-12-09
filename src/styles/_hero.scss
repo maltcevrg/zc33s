@@ -76,7 +76,9 @@ $header-height: 76px !default;
   .contact-card__icon, .contact-card__label { position: relative; z-index: 1; }
   .contact-card__icon { display: flex; align-items: center; }
   .contact-card__tg-icon { display: block; width: 32px; height: 32px; object-fit: contain; }
-  .contact-card__label { font-size: .95rem; font-weight: 600; }
+  .contact-card__label { display: flex; flex-direction: column; gap: 2px; }
+  .contact-card__label-main { font-size: .95rem; font-weight: 600; }
+  .contact-card__sublabel { font-size: .78rem; font-weight: 400; color: rgba(249,248,243,.6); }
 
   @media (max-width: 768px) {
     padding: 8px;
