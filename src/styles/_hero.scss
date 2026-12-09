@@ -47,6 +47,8 @@ $header-height: 76px !default;
   }
   &__hero::after {
     // Мягкий градиент снизу — смягчает переход изображения к блоку под ним.
+    // Выразительный bottom-скрим: прозрачный в верхней части, затемняется
+    // к нижнему краю (почти непрозрачный), чтобы градиент был виден явно.
     content: '';
     position: absolute;
     inset: 0;
@@ -54,9 +56,10 @@ $header-height: 76px !default;
     pointer-events: none;
     background: linear-gradient(
       to bottom,
-      transparent 55%,
-      rgba(44, 46, 49, 0.35) 88%,
-      rgba(44, 46, 49, 0.72) 100%
+      transparent 42%,
+      rgba(44, 46, 49, 0.45) 70%,
+      rgba(44, 46, 49, 0.85) 90%,
+      rgba(44, 46, 49, 0.95) 100%
     );
   }
   &__hero-body {
