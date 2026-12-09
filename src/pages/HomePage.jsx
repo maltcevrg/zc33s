@@ -56,8 +56,7 @@ function HomePage() {
 
   return (
     <div className="home">
-      <div className="home__frame">
-      {/* ===== Hero ===== */}
+      {/* ===== Hero — на всю ширину, без обрамления ===== */}
       <section
         className="home__hero"
         style={{
@@ -84,6 +83,8 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Всё ниже обёрнуто в фрейм (как у карточек прошивок) */}
+      <div className="home__frame">
       {/* ===== Антифрод-предупреждение: единственный тюнинг, нет дилеров ===== */}
       <section className="home__anti-fraud">
         <AntiFraudNotice />
