@@ -56,6 +56,7 @@ function HomePage() {
 
   return (
     <div className="home">
+      <div className="home__frame">
       {/* ===== Hero ===== */}
       <section
         className="home__hero"
@@ -168,6 +169,7 @@ function HomePage() {
           ))}
         </div>
       </section>
+      </div>
     </div>
   );
 }
