@@ -45,7 +45,17 @@ $header-height: 76px !default;
     );
     filter: grayscale(.08) contrast(1.08) brightness(.52);
   }
-  &__hero-body { position: relative; z-index: 2; width: 100%; min-width: 0; max-width: 1050px; }
+  &__hero-body {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
+    // Выравниваем текст по ширине фрейма, который под изображением:
+    // одинаковая максимальная ширина и центрирование — левый край текста
+    // совпадает с левым краем блока ниже.
+    max-width: 1280px;
+    margin: 0 auto;
+  }
   // H1 стал длиннее («SUZUKI SWIFT SPORT ZC33S»), поэтому кегль чуть меньше прежних 9rem:
   // на десктопе строка складывается в две примерно равные — «SUZUKI SWIFT» / «SPORT ZC33S».
   // Фото равномерно затемнено фильтром, чтобы сохранить контраст текста без градиентной вуали.
