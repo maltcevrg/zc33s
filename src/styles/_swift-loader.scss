@@ -1,0 +1,35 @@
+.swift-loader {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: var(--color-bg);
+  padding: 24px;
+
+  svg {
+    width: min(180px, 60vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  &__label {
+    letter-spacing: 3px;
+    font-size: 10px;
+    color: var(--color-text-muted, #aaa);
+    text-transform: uppercase;
+  }
+}
+
+// Локальный fallback в Suspense (внутри уже отрисованного layout),
+// чтобы лоудер не ломался, если CSS-токены ещё не применены.
+.page__loading-wrap {
+  display: grid;
+  place-content: center;
+  min-height: 60vh;
+  padding: 40px 16px;
+
+  .swift-loader {
+    min-height: auto;
+  }
+}
