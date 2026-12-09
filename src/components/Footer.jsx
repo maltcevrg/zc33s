@@ -14,8 +14,13 @@ function Footer() {
           {/* Колонка 1: Бренд и суть проекта */}
           <div className="footer__col footer__col--brand">
             <Link to="/" className="footer__brand" aria-label="Swift Sport Tuning">
-              <span className="footer__brand-badge">SST</span>
-              <span className="footer__brand-title">Swift Sport Tuning</span>
+              <img
+                className="footer__brand-logo"
+                src={`${import.meta.env.BASE_URL}images/logo.png`}
+                alt="Swift Sport Tuning"
+                width="2172"
+                height="724"
+              />
             </Link>
             <p className="footer__brand-desc">{t('footer.brandDesc')}</p>
           </div>

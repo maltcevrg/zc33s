@@ -225,7 +225,13 @@ function Header() {
           }}
           aria-label={t('header.logoAria')}
         >
-          <span className="header__logo-full">Swift Sport Tuning</span>
+          <img
+            className="header__logo-full"
+            src={`${import.meta.env.BASE_URL}images/logo.png`}
+            alt="Swift Sport Tuning"
+            width="2172"
+            height="724"
+          />
           <span className="header__logo-short">SST</span>
         </NavLink>
 
