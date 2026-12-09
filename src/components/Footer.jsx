@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CONSULTATIONS_PATH, TELEGRAM_URL } from '../data/siteConfig';
 import { useLanguage } from '../i18n/I18nContext';
-import { useExternalLinkOpen } from '../utils/useExternalLinkOpen';
+import { useExternalLinkOpen, useNavClickGuard } from '../utils/useExternalLinkOpen';
 import AntiFraudNotice from './AntiFraudNotice';
 
 function Footer() {
@@ -10,6 +10,10 @@ function Footer() {
   // Предотвращает открытие нескольких окон Telegram при быстрых повторных
   // нажатиях (браузер открывает target="_blank" с задержкой).
   const openTelegram = useExternalLinkOpen(TELEGRAM_URL);
+  // Блокирует быстрые повторные клики по внутренним разделам: при
+  // клиентской навигации с ленивой загрузкой страниц есть задержка,
+  // и нажатие несколько раз за это время вызывает несколько навигаций.
+  const guardNav = useNavClickGuard();
 
   return (
     <footer className="footer">
@@ -34,27 +38,27 @@ function Footer() {
             <h3 className="footer__heading">{t('footer.sections')}</h3>
             <ul className="footer__list">
               <li>
-                <Link to="/tuning" className="footer__link">
+                <Link to="/tuning" className="footer__link" onClick={guardNav}>
                   {t('nav.tuning')}
                 </Link>
               </li>
               <li>
-                <Link to="/custom" className="footer__link">
+                <Link to="/custom" className="footer__link" onClick={guardNav}>
                   {t('nav.components')}
                 </Link>
               </li>
               <li>
-                <Link to="/knowledge" className="footer__link">
+                <Link to="/knowledge" className="footer__link" onClick={guardNav}>
                   {t('nav.knowledge')}
                 </Link>
               </li>
               <li>
-                <Link to="/manual/" className="footer__link">
+                <Link to="/manual/" className="footer__link" onClick={guardNav}>
                   {t('manual.title')}
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="footer__link">
+                <Link to="/about" className="footer__link" onClick={guardNav}>
                   {t('nav.about')}
                 </Link>
               </li>
@@ -66,12 +70,12 @@ function Footer() {
             <h3 className="footer__heading">{t('footer.info')}</h3>
             <ul className="footer__list">
               <li>
-                <Link to={CONSULTATIONS_PATH} className="footer__link">
+                <Link to={CONSULTATIONS_PATH} className="footer__link" onClick={guardNav}>
                   {t('footer.consultations')}
                 </Link>
               </li>
               <li>
-                <Link to="/warranty" className="footer__link">
+                <Link to="/warranty" className="footer__link" onClick={guardNav}>
                   {t('footer.warranty')}
                 </Link>
               </li>
@@ -84,12 +88,12 @@ function Footer() {
               <h3 className="footer__heading">{t('footer.legalHeading')}</h3>
               <ul className="footer__list">
                 <li>
-                  <Link to="/privacy" className="footer__link">
+                  <Link to="/privacy" className="footer__link" onClick={guardNav}>
                     {t('footer.privacy')}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/legal" className="footer__link">
+                  <Link to="/legal" className="footer__link" onClick={guardNav}>
                     {t('footer.legalInfo')}
                   </Link>
                 </li>
