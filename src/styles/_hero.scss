@@ -123,7 +123,10 @@ $header-height: 76px !default;
 
   @media (max-width: 768px) {
     padding: 8px;
-    &__hero { min-height: 72svh; padding: 28px 18px; }
+    // Hero-margin должен соответствовать мобильному padding .home (8px),
+    // иначе отрицательный margin -18px выносит hero за край экрана
+    // (horizontal overflow). Получаем full-bleed без выхода за границы.
+    &__hero { min-height: 72svh; margin: -8px -8px 18px -8px; padding: 28px 18px; }
     &__hero-title { width: 100%; font-size: clamp(2.1rem,11.3vw,5rem); line-height: .88; overflow-wrap: anywhere; }
     &__hero-title-main { max-width: 100%; }
     &__hero-accent { margin: 8px 0 20px; font-size: clamp(1.7rem,8.6vw,3.4rem); }
