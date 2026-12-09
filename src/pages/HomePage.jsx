@@ -44,10 +44,12 @@ function HomePage() {
     },
     {
       label: t('home.contacts.devFirmware'),
+      subtitle: t('home.contacts.devFirmwareSub'),
       link: 'https://t.me/andreineverstop',
     },
     {
       label: t('home.contacts.floodChat'),
+      subtitle: t('home.contacts.floodChatSub'),
       link: 'https://t.me/ZC33Sru',
     },
   ];

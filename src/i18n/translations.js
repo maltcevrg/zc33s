@@ -117,7 +117,9 @@ export const translations = {
         allRussia: 'Всероссийский чат',
         allRussiaSub: 'Тюнинг, обсуждения, барахолка',
         devFirmware: 'Разработчик прошивок',
-        floodChat: 'Дополнительный чат — флудилка',
+        devFirmwareSub: 'Андрей Барусков',
+        floodChat: 'Дополнительный чат',
+        floodChatSub: 'Татары, коты, флудилка',
       },
       sections: {
         tuning: {
@@ -424,7 +426,9 @@ export const translations = {
         allRussia: 'All-Russia Chat',
         allRussiaSub: 'Tuning, discussion, marketplace',
         devFirmware: 'Firmware Developer',
-        floodChat: 'Extra Chat — Flood',
+        devFirmwareSub: 'Andrey Barsukov',
+        floodChat: 'Extra Chat',
+        floodChatSub: 'Tatars, cats, flood',
       },
       sections: {
         tuning: {
