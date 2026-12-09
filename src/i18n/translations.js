@@ -115,7 +115,8 @@ export const translations = {
       contacts: {
         title: 'Контакты',
         allRussia: 'Всероссийский чат',
-        tuning: 'Чат по тюнингу',
+        devFirmware: 'Разработчик прошивок',
+        floodChat: 'Дополнительный чат — флудилка',
       },
       sections: {
         tuning: {
@@ -420,7 +421,8 @@ export const translations = {
       contacts: {
         title: 'Contacts',
         allRussia: 'All-Russia Chat',
-        tuning: 'Tuning Chat',
+        devFirmware: 'Firmware Developer',
+        floodChat: 'Extra Chat — Flood',
       },
       sections: {
         tuning: {

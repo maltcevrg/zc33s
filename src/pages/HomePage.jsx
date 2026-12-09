@@ -39,12 +39,15 @@ function HomePage() {
   const contacts = [
     {
       label: t('home.contacts.allRussia'),
-      flag: 'tatarstan',
-      link: 'https://t.me/ZC33Sru',
+      link: 'https://t.me/Zc33sTUN',
     },
     {
-      label: t('home.contacts.tuning'),
-      link: 'https://t.me/+1hplL5z7qHo4Nzdi',
+      label: t('home.contacts.devFirmware'),
+      link: 'https://t.me/andreineverstop',
+    },
+    {
+      label: t('home.contacts.floodChat'),
+      link: 'https://t.me/ZC33Sru',
     },
   ];
 
