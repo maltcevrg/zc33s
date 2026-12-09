@@ -1,5 +1,6 @@
 import { useLanguage } from '../i18n/I18nContext';
 import { TELEGRAM_URL } from '../data/siteConfig';
+import { useExternalLinkOpen } from '../utils/useExternalLinkOpen';
 
 /**
  * Anti-fraud notice: Swift Sport Tuning — единственный проект, который
@@ -10,6 +11,8 @@ import { TELEGRAM_URL } from '../data/siteConfig';
 function AntiFraudNotice({ variant = 'block' }) {
   const { t } = useLanguage();
   const isCompact = variant === 'compact';
+  // Предотвращает открытие нескольких окон Telegram при быстрых повторных нажатиях.
+  const openTelegram = useExternalLinkOpen(TELEGRAM_URL);
 
   return (
     <div
@@ -29,6 +32,7 @@ function AntiFraudNotice({ variant = 'block' }) {
         href={TELEGRAM_URL}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={openTelegram}
       >
         {t('footer.telegram')} ↗
       </a>
