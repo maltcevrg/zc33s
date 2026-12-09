@@ -1,36 +1,35 @@
-import { Suspense } from 'react';
+import { Suspense, lazy } from 'react';
 import ErrorBoundary from './components/ErrorBoundary';
 import SwiftLoader from './components/SwiftLoader';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
-import { lazyWithDelay } from './utils/lazyWithDelay';
 
-const HomePage = lazyWithDelay(() => import('./pages/HomePage'));
-const TuningPage = lazyWithDelay(() => import('./pages/TuningPage'));
-const ServicePage = lazyWithDelay(() => import('./pages/ServicePage'));
-const FaqRedirect = lazyWithDelay(() => import('./pages/FaqRedirect'));
-const KnowledgeHubPage = lazyWithDelay(() => import('./pages/KnowledgeHubPage'));
-const KnowledgeArticlePage = lazyWithDelay(() => import('./pages/KnowledgeArticlePage'));
-const CustomPage = lazyWithDelay(() => import('./pages/CustomPage'));
-const WarrantyPage = lazyWithDelay(() => import('./pages/WarrantyPage'));
-const ConsultationsPage = lazyWithDelay(() => import('./pages/ConsultationsPage'));
-const AboutPage = lazyWithDelay(() => import('./pages/AboutPage'));
-const PrivacyPage = lazyWithDelay(() => import('./pages/PrivacyPage'));
-const LegalPage = lazyWithDelay(() => import('./pages/LegalPage'));
-const NotFoundPage = lazyWithDelay(() => import('./pages/NotFoundPage'));
-const CatalogApp = lazyWithDelay(() => import('./CatalogApp'));
-const RepairManualPage = lazyWithDelay(() => import('./pages/RepairManualPage'));
+const HomePage = lazy(() => import('./pages/HomePage'));
+const TuningPage = lazy(() => import('./pages/TuningPage'));
+const ServicePage = lazy(() => import('./pages/ServicePage'));
+const FaqRedirect = lazy(() => import('./pages/FaqRedirect'));
+const KnowledgeHubPage = lazy(() => import('./pages/KnowledgeHubPage'));
+const KnowledgeArticlePage = lazy(() => import('./pages/KnowledgeArticlePage'));
+const CustomPage = lazy(() => import('./pages/CustomPage'));
+const WarrantyPage = lazy(() => import('./pages/WarrantyPage'));
+const ConsultationsPage = lazy(() => import('./pages/ConsultationsPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const CatalogApp = lazy(() => import('./CatalogApp'));
+const RepairManualPage = lazy(() => import('./pages/RepairManualPage'));
 
 // Админ-панель (ленивая загрузка, чтобы не раздувать публичный бандл).
-const AdminLayout = lazyWithDelay(() => import('./admin/AdminLayout'));
-const AdminLogin = lazyWithDelay(() => import('./admin/AdminLogin'));
-const Dashboard = lazyWithDelay(() => import('./admin/pages/Dashboard'));
-const CardsManager = lazyWithDelay(() => import('./admin/pages/CardsManager'));
-const CardEditor = lazyWithDelay(() => import('./admin/pages/CardEditor'));
-const ArticlesManager = lazyWithDelay(() => import('./admin/pages/ArticlesManager'));
-const ArticleEditor = lazyWithDelay(() => import('./admin/pages/ArticleEditor'));
-const MediaLibrary = lazyWithDelay(() => import('./admin/pages/MediaLibrary'));
-const SettingsEditor = lazyWithDelay(() => import('./admin/pages/SettingsEditor'));
+const AdminLayout = lazy(() => import('./admin/AdminLayout'));
+const AdminLogin = lazy(() => import('./admin/AdminLogin'));
+const Dashboard = lazy(() => import('./admin/pages/Dashboard'));
+const CardsManager = lazy(() => import('./admin/pages/CardsManager'));
+const CardEditor = lazy(() => import('./admin/pages/CardEditor'));
+const ArticlesManager = lazy(() => import('./admin/pages/ArticlesManager'));
+const ArticleEditor = lazy(() => import('./admin/pages/ArticleEditor'));
+const MediaLibrary = lazy(() => import('./admin/pages/MediaLibrary'));
+const SettingsEditor = lazy(() => import('./admin/pages/SettingsEditor'));
 
 function App() {
   return (
