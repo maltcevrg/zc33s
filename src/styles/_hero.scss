@@ -19,6 +19,10 @@ $header-height: 76px !default;
     position: relative;
     display: flex;
     align-items: flex-end;
+    // Растягиваем hero на всю ширину: убираем отступы по краям (всторону
+    // экрана) и от шапки (сверху), оставляя просвет от блока, который под ним.
+    // .home имеет padding 18px — отрицательные margin выводят hero на край.
+    margin: -18px -18px 18px -18px;
     min-height: calc(94svh - #{$header-height});
     padding: clamp(34px, 6vw, 78px);
     overflow: hidden;
