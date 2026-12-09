@@ -59,7 +59,7 @@ $header-height: 76px !default;
   /* Нечётное число разделов: первая карточка занимает всю ширину,
      чтобы в сетке не оставалось пустой ячейки. */
   &__grid--odd &__card:first-child { grid-column: 1 / -1; }
-  &__card { position: relative; display: flex; align-items: flex-end; min-height: 54vh; overflow: hidden; color: #f9f8f3; text-decoration: none; border-radius: 28px; isolation: isolate; }
+  &__card { position: relative; display: flex; align-items: flex-end; aspect-ratio: 1 / 1; overflow: hidden; color: #f9f8f3; text-decoration: none; border-radius: 28px; isolation: isolate; }
   &__card-image { position: absolute; inset: 0; }
   &__card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .75s cubic-bezier(.22,1,.36,1); }
   &__card:hover &__card-image img { transform: scale(1.045); }
@@ -103,7 +103,7 @@ $header-height: 76px !default;
     &__card-body { min-width: 0; width: 100%; }
     &__card-title, &__card-desc, &__contacts-title, .contact-card__label { max-width: 100%; overflow-wrap: anywhere; }
     &__grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
-    &__card { min-height: 42svh; border-radius: 20px; }
+    &__card { border-radius: 20px; }
     &__card-body { padding: 24px 20px; }
     &__card-title { font-size: clamp(1.8rem,9vw,3rem); }
     &__card-desc { font-size: .8rem; }
@@ -118,7 +118,6 @@ $header-height: 76px !default;
     // чтобы «SUZUKI SWIFT» и «SPORT ZC33S» оставались двумя строками без переносов по буквам.
     &__hero-title { font-size: clamp(1.85rem,10.8vw,3rem); }
     &__hero-accent { margin: 6px 0 18px; font-size: clamp(1.5rem,8vw,2.6rem); }
-    &__card { min-height: 38svh; }
     &__card-body { padding: 20px 16px; }
     &__card-desc {
       display: -webkit-box;
