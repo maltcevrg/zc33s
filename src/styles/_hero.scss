@@ -45,6 +45,20 @@ $header-height: 76px !default;
     );
     filter: grayscale(.08) contrast(1.08) brightness(.52);
   }
+  &__hero::after {
+    // Мягкий градиент снизу — смягчает переход изображения к блоку под ним.
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent 55%,
+      rgba(44, 46, 49, 0.35) 88%,
+      rgba(44, 46, 49, 0.72) 100%
+    );
+  }
   &__hero-body {
     position: relative;
     z-index: 2;
