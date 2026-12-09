@@ -1,0 +1,33 @@
+// Анимация перехода между страницами (fade + лёгкий сдвиг вверх).
+// Применяется к содержимому <main> при смене маршрута: ключ location.key
+// перезапускает CSS-анимацию для каждого нового перехода.
+.page-transition {
+  animation: page-transition-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-transition-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// На малых экранах сдвиг уменьшаем, чтобы не было резко.
+@media (max-width: 768px) {
+  .page-transition {
+    animation-duration: 0.3s;
+  }
+}
+
+// Уважаем настройку «уменьшить динамику» — без сдвига, только фейд.
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

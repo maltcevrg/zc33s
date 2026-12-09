@@ -24,11 +24,13 @@ function Layout() {
       <Background />
       <Header />
       <main>
-        <ErrorBoundary resetKey={`${location.pathname}:${lang}`}>
-          <Suspense fallback={<SwiftLoader />}>
-            <Outlet />
-          </Suspense>
-        </ErrorBoundary>
+        <div className="page-transition" key={location.key}>
+          <ErrorBoundary resetKey={`${location.pathname}:${lang}`}>
+            <Suspense fallback={<SwiftLoader />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
+        </div>
       </main>
       <Footer />
     </>
