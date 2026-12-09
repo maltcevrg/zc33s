@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom';
 import { CONSULTATIONS_PATH, TELEGRAM_URL } from '../data/siteConfig';
 import { useLanguage } from '../i18n/I18nContext';
+import { useExternalLinkOpen } from '../utils/useExternalLinkOpen';
 import AntiFraudNotice from './AntiFraudNotice';
 
 function Footer() {
   const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
+  // Предотвращает открытие нескольких окон Telegram при быстрых повторных
+  // нажатиях (браузер открывает target="_blank" с задержкой).
+  const openTelegram = useExternalLinkOpen(TELEGRAM_URL);
 
   return (
     <footer className="footer">
@@ -101,6 +105,7 @@ function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="footer__link footer__link--contact"
+                    onClick={openTelegram}
                   >
                     <span className="footer__contact-icon">↗</span>
                     <span>{t('footer.telegram')}</span>
