@@ -68,8 +68,8 @@ $header-height: 76px !default;
 
   &__contacts { margin-top: 18px; padding: clamp(70px,10vw,130px) 24px; color: #f9f8f3; background: #2c2e31; border-radius: 32px; }
   &__contacts-title { margin-bottom: 44px; font-size: clamp(3rem,8vw,7rem); font-weight: 600; letter-spacing: -.07em; line-height: .9; text-align: center; }
-  &__contacts-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; max-width: 900px; margin: auto; }
-  .contact-card { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 120px; padding: 28px 32px; overflow: hidden; color: #f9f8f3; text-decoration: none; background: #242629; border: 1px solid rgba(249,248,243,.12); border-radius: 22px; transition: transform .25s ease, background-color .25s ease; }
+  &__contacts-grid { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 900px; margin: auto; }
+  .contact-card { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 16px; min-height: 76px; padding: 22px 32px; overflow: hidden; color: #f9f8f3; text-decoration: none; background: #242629; border: 1px solid rgba(249,248,243,.12); border-radius: 22px; transition: transform .25s ease, background-color .25s ease; }
   .contact-card:hover { transform: translateY(-4px); background: #343639; }
   .contact-card__flag, .contact-card__bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .13; }
   .contact-card__bg-img img { width: 100%; height: 100%; object-fit: cover; }
