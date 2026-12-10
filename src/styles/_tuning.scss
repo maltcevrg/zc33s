@@ -353,6 +353,16 @@
     color: var(--color-text-muted);
     font-size: .95rem;
     line-height: 1.65;
+
+    a {
+      color: var(--color-accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      transition: opacity 0.2s ease;
+
+      &:hover { opacity: .75; }
+    }
   }
 
   &__description {
@@ -360,6 +370,17 @@
     font-size: 1rem;
     line-height: 1.7;
     white-space: pre-line;
+
+    // Кликабельные ссылки в описании: [текст](URL).
+    a {
+      color: var(--color-accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      transition: opacity 0.2s ease;
+
+      &:hover { opacity: .75; }
+    }
   }
 
   &__block {

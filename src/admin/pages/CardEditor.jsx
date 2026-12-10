@@ -98,7 +98,7 @@ export default function CardEditor() {
         </div>
 
         <ListField label="Ключевые параметры (HIGHLIGHTS)" value={form.highlights} onChange={(v) => set('highlights', v)} rows={4} />
-        <TextArea label="Назначение (SUMMARY)" value={form.summary} onChange={(v) => set('summary', v)} rows={3} />
+        <TextArea label="Назначение (SUMMARY)" value={form.summary} onChange={(v) => set('summary', v)} rows={3} hint="Можно вставить кликабельную ссылку: [текст](https://ссылка.ru)" />
         <ListField label="Характеристики (SPECS)" value={form.specs} onChange={(v) => set('specs', v)} rows={5} hint="Каждый параметр — с новой строки: Параметр — значение" />
         <TextArea label="Мощность (POWER)" value={form.power} onChange={(v) => set('power', v)} rows={2} />
         <ListField label="Обязательно (REQUIRED)" value={form.required} onChange={(v) => set('required', v)} rows={3} />
