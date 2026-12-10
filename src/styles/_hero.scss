@@ -4,16 +4,30 @@ $header-height: 76px !default;
   padding: 18px;
   background: var(--color-bg);
 
+  /* Обрамление контента главной в единый блок (как у карточек прошивок),
+     чтобы контент не растягивался на больших мониторах. */
+  &__frame {
+    max-width: 1280px;
+    margin: 0 auto;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 32px;
+    padding: clamp(14px, 2vw, 26px);
+  }
+
   &__hero {
     position: relative;
     display: flex;
     align-items: flex-end;
+    // Растягиваем hero на всю ширину: убираем отступы по краям (всторону
+    // экрана) и от шапки (сверху), оставляя просвет от блока, который под ним.
+    // .home имеет padding 18px — отрицательные margin выводят hero на край.
+    margin: -18px -18px 18px -18px;
     min-height: calc(94svh - #{$header-height});
     padding: clamp(34px, 6vw, 78px);
     overflow: hidden;
     color: #f9f8f3;
     background: #2c2e31;
-    border-radius: 32px;
     isolation: isolate;
   }
   &__hero::before {
@@ -31,7 +45,34 @@ $header-height: 76px !default;
     );
     filter: grayscale(.08) contrast(1.08) brightness(.52);
   }
-  &__hero-body { position: relative; z-index: 2; width: 100%; min-width: 0; max-width: 1050px; }
+  &__hero::after {
+    // Градиент по нижней границе изображения: тонькая полоса снизу,
+    // которая смягчает переход к блоку под изображением. Верх изображения
+    // не трогается — затемнение начинается только у нижней границы.
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent 78%,
+      rgba(44, 46, 49, 0.35) 88%,
+      rgba(44, 46, 49, 0.7) 95%,
+      rgba(44, 46, 49, 0.85) 100%
+    );
+  }
+  &__hero-body {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
+    // Выравниваем текст по ширине фрейма, который под изображением:
+    // одинаковая максимальная ширина и центрирование — левый край текста
+    // совпадает с левым краем блока ниже.
+    max-width: 1280px;
+    margin: 0 auto;
+  }
   // H1 стал длиннее («SUZUKI SWIFT SPORT ZC33S»), поэтому кегль чуть меньше прежних 9rem:
   // на десктопе строка складывается в две примерно равные — «SUZUKI SWIFT» / «SPORT ZC33S».
   // Фото равномерно затемнено фильтром, чтобы сохранить контраст текста без градиентной вуали.
@@ -48,7 +89,7 @@ $header-height: 76px !default;
   /* Нечётное число разделов: первая карточка занимает всю ширину,
      чтобы в сетке не оставалось пустой ячейки. */
   &__grid--odd &__card:first-child { grid-column: 1 / -1; }
-  &__card { position: relative; display: flex; align-items: flex-end; min-height: 54vh; overflow: hidden; color: #f9f8f3; text-decoration: none; border-radius: 28px; isolation: isolate; }
+  &__card { position: relative; display: flex; align-items: flex-end; aspect-ratio: 1 / 1; overflow: hidden; color: #f9f8f3; text-decoration: none; border-radius: 28px; isolation: isolate; }
   &__card-image { position: absolute; inset: 0; }
   &__card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .75s cubic-bezier(.22,1,.36,1); }
   &__card:hover &__card-image img { transform: scale(1.045); }
@@ -68,19 +109,24 @@ $header-height: 76px !default;
 
   &__contacts { margin-top: 18px; padding: clamp(70px,10vw,130px) 24px; color: #f9f8f3; background: #2c2e31; border-radius: 32px; }
   &__contacts-title { margin-bottom: 44px; font-size: clamp(3rem,8vw,7rem); font-weight: 600; letter-spacing: -.07em; line-height: .9; text-align: center; }
-  &__contacts-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; max-width: 900px; margin: auto; }
-  .contact-card { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 120px; padding: 28px 32px; overflow: hidden; color: #f9f8f3; text-decoration: none; background: #242629; border: 1px solid rgba(249,248,243,.12); border-radius: 22px; transition: transform .25s ease, background-color .25s ease; }
+  &__contacts-grid { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 900px; margin: auto; }
+  .contact-card { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 16px; min-height: 76px; padding: 22px 32px; overflow: hidden; color: #f9f8f3; text-decoration: none; background: #242629; border: 1px solid rgba(249,248,243,.12); border-radius: 22px; transition: transform .25s ease, background-color .25s ease; }
   .contact-card:hover { transform: translateY(-4px); background: #343639; }
   .contact-card__flag, .contact-card__bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .13; }
   .contact-card__bg-img img { width: 100%; height: 100%; object-fit: cover; }
   .contact-card__icon, .contact-card__label { position: relative; z-index: 1; }
   .contact-card__icon { display: flex; align-items: center; }
   .contact-card__tg-icon { display: block; width: 32px; height: 32px; object-fit: contain; }
-  .contact-card__label { font-size: .95rem; font-weight: 600; }
+  .contact-card__label { display: flex; flex-direction: column; gap: 2px; }
+  .contact-card__label-main { font-size: .95rem; font-weight: 600; }
+  .contact-card__sublabel { font-size: .78rem; font-weight: 400; color: rgba(249,248,243,.6); }
 
   @media (max-width: 768px) {
     padding: 8px;
-    &__hero { min-height: 72svh; padding: 28px 18px; border-radius: 22px; }
+    // Hero-margin должен соответствовать мобильному padding .home (8px),
+    // иначе отрицательный margin -18px выносит hero за край экрана
+    // (horizontal overflow). Получаем full-bleed без выхода за границы.
+    &__hero { min-height: 72svh; margin: -8px -8px 18px -8px; padding: 28px 24px; }
     &__hero-title { width: 100%; font-size: clamp(2.1rem,11.3vw,5rem); line-height: .88; overflow-wrap: anywhere; }
     &__hero-title-main { max-width: 100%; }
     &__hero-accent { margin: 8px 0 20px; font-size: clamp(1.7rem,8.6vw,3.4rem); }
@@ -90,7 +136,7 @@ $header-height: 76px !default;
     &__card-body { min-width: 0; width: 100%; }
     &__card-title, &__card-desc, &__contacts-title, .contact-card__label { max-width: 100%; overflow-wrap: anywhere; }
     &__grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
-    &__card { min-height: 42svh; border-radius: 20px; }
+    &__card { border-radius: 20px; }
     &__card-body { padding: 24px 20px; }
     &__card-title { font-size: clamp(1.8rem,9vw,3rem); }
     &__card-desc { font-size: .8rem; }
@@ -100,12 +146,11 @@ $header-height: 76px !default;
   }
 
   @media (max-width: 420px) {
-    &__hero { min-height: 68svh; padding: 24px 14px; }
+    &__hero { min-height: 68svh; padding: 24px 20px; }
     // На узких экранах кегль снижаем относительно общего мобильного правила,
     // чтобы «SUZUKI SWIFT» и «SPORT ZC33S» оставались двумя строками без переносов по буквам.
     &__hero-title { font-size: clamp(1.85rem,10.8vw,3rem); }
     &__hero-accent { margin: 6px 0 18px; font-size: clamp(1.5rem,8vw,2.6rem); }
-    &__card { min-height: 38svh; }
     &__card-body { padding: 20px 16px; }
     &__card-desc {
       display: -webkit-box;

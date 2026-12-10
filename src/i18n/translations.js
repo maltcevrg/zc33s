@@ -115,8 +115,11 @@ export const translations = {
       contacts: {
         title: 'Контакты',
         allRussia: 'Всероссийский чат',
+        allRussiaSub: 'Тюнинг, обсуждения, барахолка',
         devFirmware: 'Разработчик прошивок',
-        floodChat: 'Дополнительный чат — флудилка',
+        devFirmwareSub: 'Андрей Барусков',
+        floodChat: 'Дополнительный чат Татарстана',
+        floodChatSub: 'Культурно-развлекательные ветки',
       },
       sections: {
         tuning: {
@@ -421,8 +424,11 @@ export const translations = {
       contacts: {
         title: 'Contacts',
         allRussia: 'All-Russia Chat',
+        allRussiaSub: 'Tuning, discussion, marketplace',
         devFirmware: 'Firmware Developer',
-        floodChat: 'Extra Chat — Flood',
+        devFirmwareSub: 'Andrey Barsukov',
+        floodChat: 'Tatarstan Extra Chat',
+        floodChatSub: 'Culture and entertainment topics',
       },
       sections: {
         tuning: {

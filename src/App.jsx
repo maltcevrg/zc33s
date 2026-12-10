@@ -1,6 +1,6 @@
-import { lazy, Suspense } from 'react';
+import { Suspense, lazy } from 'react';
 import ErrorBoundary from './components/ErrorBoundary';
-import PageLoading from './components/PageLoading';
+import SwiftLoader from './components/SwiftLoader';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 
@@ -54,7 +54,7 @@ function App() {
 
       {/* Админ-панель — отдельный layout без публичной шапки/подвала. */}
       <Route path="/admin" element={
-        <ErrorBoundary><Suspense fallback={<PageLoading />}><AdminLayout /></Suspense></ErrorBoundary>
+        <ErrorBoundary><Suspense fallback={<SwiftLoader />}><AdminLayout /></Suspense></ErrorBoundary>
       }>
         <Route index element={<Dashboard />} />
         <Route path="cards" element={<CardsManager />} />
@@ -68,14 +68,14 @@ function App() {
         <Route path="settings" element={<SettingsEditor />} />
       </Route>
       <Route path="/admin/login" element={
-        <ErrorBoundary><Suspense fallback={<PageLoading />}><AdminLogin /></Suspense></ErrorBoundary>
+        <ErrorBoundary><Suspense fallback={<SwiftLoader />}><AdminLogin /></Suspense></ErrorBoundary>
       } />
 
       <Route
         path="/catalog/*"
         element={
           <ErrorBoundary>
-            <Suspense fallback={<PageLoading />}><CatalogApp /></Suspense>
+            <Suspense fallback={<SwiftLoader />}><CatalogApp /></Suspense>
           </ErrorBoundary>
         }
       />

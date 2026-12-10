@@ -1,7 +1,7 @@
 import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
-import PageLoading from './PageLoading';
+import SwiftLoader from './SwiftLoader';
 import Footer from './Footer';
 import Background from './Background';
 import ErrorBoundary from './ErrorBoundary';
@@ -24,11 +24,13 @@ function Layout() {
       <Background />
       <Header />
       <main>
-        <ErrorBoundary resetKey={`${location.pathname}:${lang}`}>
-          <Suspense fallback={<PageLoading />}>
-            <Outlet />
-          </Suspense>
-        </ErrorBoundary>
+        <div className="page-transition" key={location.key}>
+          <ErrorBoundary resetKey={`${location.pathname}:${lang}`}>
+            <Suspense fallback={<SwiftLoader />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
+        </div>
       </main>
       <Footer />
     </>

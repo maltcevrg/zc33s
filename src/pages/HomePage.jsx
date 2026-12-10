@@ -39,21 +39,24 @@ function HomePage() {
   const contacts = [
     {
       label: t('home.contacts.allRussia'),
+      subtitle: t('home.contacts.allRussiaSub'),
       link: 'https://t.me/Zc33sTUN',
     },
     {
       label: t('home.contacts.devFirmware'),
+      subtitle: t('home.contacts.devFirmwareSub'),
       link: 'https://t.me/andreineverstop',
     },
     {
       label: t('home.contacts.floodChat'),
+      subtitle: t('home.contacts.floodChatSub'),
       link: 'https://t.me/ZC33Sru',
     },
   ];
 
   return (
     <div className="home">
-      {/* ===== Hero ===== */}
+      {/* ===== Hero — на всю ширину, без обрамления ===== */}
       <section
         className="home__hero"
         style={{
@@ -80,6 +83,8 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Всё ниже обёрнуто в фрейм (как у карточек прошивок) */}
+      <div className="home__frame">
       {/* ===== Антифрод-предупреждение: единственный тюнинг, нет дилеров ===== */}
       <section className="home__anti-fraud">
         <AntiFraudNotice />
@@ -155,11 +160,17 @@ function HomePage() {
               <span className="contact-card__icon">
                 <img src={`${imageUrl('telegram.svg')}?v=2`} alt="" className="contact-card__tg-icon" />
               </span>
-              {c.label && <span className="contact-card__label">{c.label}</span>}
+              {c.label && (
+                <span className="contact-card__label">
+                  <span className="contact-card__label-main">{c.label}</span>
+                  {c.subtitle && <span className="contact-card__sublabel">{c.subtitle}</span>}
+                </span>
+              )}
             </a>
           ))}
         </div>
       </section>
+      </div>
     </div>
   );
 }

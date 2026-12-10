@@ -5,6 +5,7 @@ import { lockScroll, unlockScroll } from '../utils/scrollLock';
 import TelegramCta from './TelegramCta';
 import { WARRANTY_PATH } from '../data/siteConfig';
 import { useLanguage } from '../i18n/I18nContext';
+import { renderRichText } from '../utils/renderRichText';
 
 // «Расчётная мощность» показываем только там, где в тексте карточки действительно
 // заявлены расчётные лошадиные силы, — иначе подпись была бы не по делу.
@@ -249,7 +250,7 @@ export function CardModalPanel({ card, onClose }) {
 
       <div className="card-modal__content">
         <h2 className="card-modal__title">{card.title}</h2>
-        {summary && <p className="card-modal__summary">{summary}</p>}
+        {summary && <p className="card-modal__summary">{renderRichText(summary)}</p>}
 
         {specs.length > 0 && (
           <Block title={t('product.specs')}>
@@ -320,7 +321,7 @@ export function CardModalPanel({ card, onClose }) {
         )}
 
         {!hasStructuredContent && card.description && !card.summary && (
-          <p className="card-modal__description">{card.description}</p>
+          <p className="card-modal__description">{renderRichText(card.description)}</p>
         )}
 
         <Block title={t('product.important')} tone="important">
